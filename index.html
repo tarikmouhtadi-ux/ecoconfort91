@@ -39,21 +39,30 @@ label{display:grid;gap:.35rem;font-weight:700}
 input,select{width:100%;padding:.72rem;border:1px solid #879a8d;border-radius:.45rem;background:#fff;color:var(--ink);font:inherit}
 select{appearance:none;padding-right:2rem;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}
 .hint{font-size:.925rem}
-#status:not(:empty){margin:1rem 0 0;padding:.75rem;border-radius:.45rem;background:var(--paper)}
 footer{border-top:1px solid var(--line)}
 @media(max-width:760px){.hero,.contact{grid-template-columns:1fr}.hero img{height:280px}.cards{grid-template-columns:1fr}}
 @media(max-width:455px){.fields{grid-template-columns:1fr}}
+[hidden]{display:none!important}
+fieldset{min-width:0;border:0;padding:0;margin:0}
+legend{font-weight:800;font-size:1.45rem;margin-bottom:1rem}
+.progress-label{display:grid;gap:.4rem;margin-bottom:1.15rem;color:var(--muted);font-weight:700}
+progress{width:100%;height:.55rem;accent-color:#487b49}
+.location-tag{font-weight:800;color:#487b49;margin-bottom:.7rem}
+.actions{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.secondary{background:#fff;color:var(--ink);border:1px solid #879a8d;border-radius:.55rem;padding:.8rem 1rem;font:inherit;font-weight:750;cursor:pointer}
+#guidance{padding-left:1.25rem}
+#guidance li{margin-bottom:.6rem}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="./">ÉcoConfort<span> 91</span></a><a class="nav" href="#projet">Mon projet</a></div></header>
+<header><div class="wrap"><a class="brand" href="./">ÉcoConfort<span> 91</span></a><a class="nav" href="#projet">Simuler mes aides</a></div></header>
 <main class="wrap">
 <div class="hero">
 <div class="hero-copy">
 <p class="location">Rénovation énergétique en Essonne</p>
 <h1>Un logement plus confortable, été comme hiver</h1>
-<p>Isolation, chauffage, ventilation… Identifiez les travaux à envisager selon votre logement et vos priorités.</p>
-<a class="button" href="#projet">Décrire mon projet</a>
+<p>Isolation, chauffage, ventilation… Identifiez les aides à explorer selon votre logement et vos travaux.</p>
+<a class="button" href="#projet">Tester mon éligibilité</a>
 </div>
 <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Maison individuelle entourée de verdure" width="720" height="600">
 </div>
@@ -67,35 +76,142 @@ footer{border-top:1px solid var(--line)}
 </section>
 <section id="projet" class="contact" aria-labelledby="contact-title">
 <div>
-<h2 id="contact-title">Parlez-nous de votre logement</h2>
-<p class="intro">Indiquez où se trouve votre logement, le type de travaux envisagé et le meilleur moyen de vous joindre.</p>
+<p class="location-tag">Simulateur indépendant</p>
+<h2 id="contact-title">Quelles aides explorer pour vos travaux ?</h2>
+<p class="intro">Répondez à trois séries de questions. Vous obtiendrez des pistes adaptées à votre situation et un accès au simulateur officiel pour vérifier les montants.</p>
+<p class="hint">Vos réponses restent dans cette page. Vous pouvez consulter le résultat sans donner vos coordonnées.</p>
 </div>
 <div class="panel">
-<p class="hint" id="demo">Formulaire de démonstration. Utilisez des coordonnées fictives. Aucune donnée saisie n’est envoyée ni enregistrée.</p>
-<form aria-describedby="demo">
+<form id="simulation" hidden>
+<div class="progress-label"><span id="step-label"></span><progress id="progress" max="3" value="1" aria-label="Progression du questionnaire"></progress></div>
+<fieldset>
+<legend tabindex="-1">Votre logement</legend>
 <div class="fields">
-<label>Code postal<input required inputmode="numeric" autocomplete="off" pattern="[0-9]{5}" placeholder="91000" title="Saisissez un code postal à cinq chiffres"></label>
-<label>Logement<select required><option value="">Sélectionnez</option><option>Maison</option><option>Appartement</option></select></label>
-<label>Votre priorité<select required><option value="">Sélectionnez</option><option>Isolation</option><option>Chauffage</option><option>Ventilation</option><option>Plusieurs travaux</option><option>À définir</option></select></label>
-<label>Adresse e-mail<input required type="email" autocomplete="off" placeholder="test@example.com"></label>
+<label>Code postal<input id="postal" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="Ex. 91000" title="Saisissez cinq chiffres"></label>
+<label>Type de logement<select id="housing" required><option value="">Sélectionnez</option><option>Maison</option><option>Appartement</option></select></label>
+<label>Votre situation<select id="occupancy" required><option value="">Sélectionnez</option><option value="owner">Propriétaire occupant</option><option value="landlord">Propriétaire bailleur</option><option value="tenant">Locataire</option></select></label>
+<label>Usage du logement<select id="residence" required><option value="">Sélectionnez</option><option value="main">Résidence principale</option><option value="second">Résidence secondaire</option><option value="unknown">À confirmer</option></select></label>
+<label>Âge du logement<select id="age" required><option value="">Sélectionnez</option><option value="new">2 ans ou moins</option><option value="middle">Plus de 2 ans et moins de 15 ans</option><option value="old">15 ans ou plus</option><option value="unknown">Je ne sais pas</option></select></label>
 </div>
-<button class="button" type="submit">Tester ma demande</button>
-<p id="status" role="status"></p>
+</fieldset>
+<fieldset hidden>
+<legend tabindex="-1">Votre foyer</legend>
+<div class="fields">
+<label>Nombre de personnes dans le foyer<input id="household" type="number" min="1" step="1" required placeholder="Ex. 3"></label>
+<label>Revenu fiscal de référence (€)<input id="income" type="number" min="0" step="1" placeholder="Facultatif"></label>
+</div>
+<p class="hint">Retrouvez le revenu fiscal de référence sur votre avis d’imposition. Le barème applicable à votre foyer sera vérifié dans le simulateur officiel.</p>
+</fieldset>
+<fieldset hidden>
+<legend tabindex="-1">Votre projet</legend>
+<div class="fields">
+<label>Travaux envisagés<select id="work" required><option value="">Sélectionnez</option><option value="heat">Chauffage ou pompe à chaleur</option><option value="insulation">Isolation</option><option value="air">Ventilation</option><option value="solar">Panneaux solaires photovoltaïques</option><option value="whole">Rénovation de plusieurs postes</option><option value="unknown">Projet à définir</option></select></label>
+<label>Avancement<select id="stage" required><option value="">Sélectionnez</option><option value="idea">Je me renseigne</option><option value="quote">J’ai un devis non signé</option><option value="signed">J’ai signé un devis</option><option value="started">Les travaux ont commencé</option></select></label>
+</div>
+</fieldset>
+<div class="actions"><button id="previous" class="secondary" type="button" hidden>Retour</button><button id="next" class="button" type="submit">Continuer</button></div>
 </form>
+<noscript><p>Activez JavaScript pour utiliser le questionnaire ou <a href="https://france-renov.gouv.fr/aides/simulation">consultez le simulateur officiel</a>.</p></noscript>
+<div id="result" hidden>
+<h3 id="result-title" tabindex="-1">Vos pistes de financement</h3>
+<p id="summary" class="hint"></p>
+<ul id="guidance"></ul>
+<p class="hint">Ces pistes sont indicatives. Le simulateur officiel tient compte des barèmes et des critères propres à chaque dispositif.</p>
+<div class="actions"><a class="button" href="https://france-renov.gouv.fr/aides/simulation">Vérifier avec France Rénov’</a><button id="edit" type="button" class="secondary">Modifier mes réponses</button></div>
+</div>
 </div>
 </section>
 </main>
 <footer><div class="wrap"><span>ÉcoConfort 91</span><span>Essonne</span></div></footer>
 <script>
-const form = document.querySelector('form');
-const status = document.querySelector('#status');
+const field = (id) => document.getElementById(id);
+const form = field('simulation');
+const steps = [...form.querySelectorAll('fieldset')];
+let step = 0;
+
+function showStep(focus = true) {
+  steps.forEach((group, index) => {
+    group.hidden = index !== step;
+    group.disabled = index !== step;
+  });
+  field('step-label').textContent = 'Étape ' + (step + 1) + ' sur ' + steps.length;
+  field('progress').value = step + 1;
+  field('previous').hidden = step === 0;
+  field('next').textContent = step === steps.length - 1 ? 'Voir mes pistes' : 'Continuer';
+  if (focus) steps[step].querySelector('legend').focus();
+}
+
+function getGuidance({postal, occupancy, residence, age, work, stage}) {
+  const guidance = [];
+  const overseas = /^(97|98)/.test(postal);
+
+  if (work === 'solar') {
+    guidance.push('Photovoltaïque : vérifiez la prime à l’autoconsommation et les conditions de vente du surplus. Ces dispositifs sont propres à la production d’électricité solaire.');
+  } else {
+    if (occupancy === 'tenant') {
+      guidance.push('MaPrimeRénov’ : les aides individuelles sont destinées aux propriétaires. Parlez du projet à votre bailleur.');
+    } else if (residence === 'second') {
+      guidance.push('MaPrimeRénov’ : vérifiez la condition de résidence principale. Les certificats d’économies d’énergie peuvent aussi concerner une résidence secondaire.');
+    } else if (residence === 'main' && age === 'old' && !overseas) {
+      guidance.push(work === 'whole'
+        ? 'MaPrimeRénov’ : explorez le parcours de rénovation d’ampleur. Un audit permet de vérifier le gain énergétique attendu.'
+        : 'MaPrimeRénov’ : vérifiez les travaux couverts et les conditions de ressources correspondant à votre projet.');
+    } else {
+      guidance.push('MaPrimeRénov’ : vérifiez les conditions d’ancienneté, d’occupation et les éventuelles exceptions selon votre territoire.');
+    }
+
+    guidance.push(age === 'new'
+      ? 'Certificats d’économies d’énergie (CEE) : le logement doit généralement avoir plus de deux ans.'
+      : 'Certificats d’économies d’énergie (CEE) : vérifiez si vos travaux ouvrent droit à une prime d’un fournisseur d’énergie.');
+  }
+
+  if (stage === 'signed' || stage === 'started') {
+    guidance.push('Vous avez déjà engagé le projet. Vérifiez rapidement les conditions de calendrier : certaines démarches doivent être effectuées avant la signature du devis ou le début des travaux.');
+  }
+  return guidance;
+}
+
+function showResult() {
+  const profile = Object.fromEntries(['postal', 'occupancy', 'residence', 'age', 'work', 'stage'].map((id) => [id, field(id).value]));
+  const household = field('household').valueAsNumber;
+  const income = field('income').value;
+  const formattedIncome = new Intl.NumberFormat('fr-FR', {style:'currency', currency:'EUR', maximumFractionDigits:0});
+  const housing = field('housing').value;
+  const project = field('work').selectedOptions[0].textContent;
+  field('summary').textContent = [housing, profile.postal, household + (household === 1 ? ' personne' : ' personnes'), project, income === '' ? 'revenu non renseigné' : 'RFR de ' + formattedIncome.format(Number(income))].join(' · ');
+  field('guidance').replaceChildren(...getGuidance(profile).map((message) => {
+    const item = document.createElement('li');
+    item.textContent = message;
+    return item;
+  }));
+  form.hidden = true;
+  field('result').hidden = false;
+  field('result-title').focus();
+}
+
 form.addEventListener('submit', (event) => {
   event.preventDefault();
-  status.textContent = 'Test réussi. Votre demande de démonstration est complète. Aucun message n’a été envoyé.';
+  if (step === steps.length - 1) {
+    showResult();
+  } else {
+    step += 1;
+    showStep();
+  }
 });
-form.addEventListener('input', () => {
-  status.textContent = '';
+
+field('previous').addEventListener('click', () => {
+  step -= 1;
+  showStep();
 });
+field('edit').addEventListener('click', () => {
+  field('result').hidden = true;
+  form.hidden = false;
+  step = 0;
+  showStep();
+});
+
+showStep(false);
+form.hidden = false;
 </script>
 </body>
 </html>
