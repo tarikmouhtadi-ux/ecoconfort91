@@ -72,6 +72,29 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 @media(max-width:620px){.wrap{width:calc(100% - 2rem)}.cards,.about{grid-template-columns:1fr}.header>.button{font-size:.88rem}}
 @media(max-width:380px){.options{grid-template-columns:1fr}.header>.button{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+:root{--ink:#18342a;--green:#367454;--muted:#456054;--lime:#e5f4b9;--line:#d7e7d9;--pale:#edf7ed}
+body{background:#f7fbf6}
+.quiz-top{background:#d5edce;color:var(--ink)}
+.quiz-top p{color:#365543}
+.button:hover{background:#25553e}
+.band{background:#eaf6e8}
+.choice{justify-content:flex-start;min-height:68px;background:#f6fbf5;border-color:#bdd1bf}
+.choice::after{margin-left:auto}
+.choice:hover,.choice[aria-pressed="true"]{background:#e0f2df;border-color:#4a8a61}
+.choice[aria-pressed="true"]::after{box-shadow:inset 0 0 0 3px #e0f2df}
+.choice-icon{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:9px;background:#e4f2e1;color:#285f43}
+.choice-icon svg{width:21px;height:21px}
+.cards-photos article{overflow:hidden;padding:0}
+.card-photo{width:100%;height:clamp(145px,17vw,205px);object-fit:cover;display:block}
+.card-copy{padding:1.3rem}
+.card-copy p{margin-bottom:0}
+.section-intro{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:center}
+.section-intro p{color:var(--muted);margin-bottom:0}
+.section-photo{display:block;width:100%;height:clamp(140px,19vw,220px);object-fit:cover;border-radius:.9rem}
+.about .section-photo{margin-top:1.2rem}
+@media(max-width:620px){.section-intro{grid-template-columns:1fr}.card-photo{height:180px}}
+@media(min-width:381px) and (max-width:520px){.choice{flex-wrap:wrap}.choice::after{display:none}.choice-icon{width:29px;height:29px}}
 </style>
 </head>
 <body id="accueil">
@@ -91,16 +114,16 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <div class="quiz-foot"><p>Test indicatif et gratuit. Vos réponses restent dans cette page. Aucune coordonnée demandée.</p></div>
 </div></section>
 </div>
-<section class="band" id="aides"><div class="wrap content"><h2>Les aides à connaître</h2><div class="cards">
+<section class="band" id="aides"><div class="wrap content"><div class="section-intro"><div><h2>Les aides à connaître</h2><p>Repérez les dispositifs à vérifier avant de préparer votre budget et de demander des devis.</p></div><img class="section-photo" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&amp;fit=crop&amp;w=960&amp;q=82" alt="" width="960" height="420" loading="lazy" decoding="async"></div><div class="cards">
 <article><h3>MaPrimeRénov’</h3><p>Une aide publique pour certains travaux ciblés ou une rénovation d’ampleur, selon le logement et le projet.</p><a href="https://france-renov.gouv.fr/aides/mpr">Voir les critères</a></article>
 <article><h3>Certificats d’économies d’énergie</h3><p>Des primes proposées par les fournisseurs d’énergie pour certains travaux, sous conditions.</p><a href="https://mesaides.france-renov.gouv.fr/aides/cee">Comprendre les CEE</a></article>
 <article><h3>Éco-prêt à taux zéro</h3><p>Un prêt sans intérêts pour financer des travaux éligibles. Vérifiez les conditions auprès d’une banque participante.</p><a href="https://www.service-public.fr/particuliers/vosdroits/F19905">Consulter les conditions</a></article>
 </div></div></section>
-<section class="wrap content" id="travaux"><h2>Quels travaux envisagez-vous&nbsp;?</h2><div class="cards">
-<article><h3>Isolation</h3><p>Combles, murs ou planchers. Repérez les zones de déperdition avant de choisir les travaux.</p></article>
-<article><h3>Chauffage</h3><p>Pour dimensionner une pompe à chaleur ou remplacer un équipement, tenez compte de l’isolation et du chauffage existant.</p></article>
-<article><h3>Rénovation d’ensemble</h3><p>Coordonnez isolation, chauffage et ventilation selon les besoins du logement et les objectifs de performance.</p></article></div></section>
-<section class="band" id="apropos"><div class="wrap content about"><div><h2>À propos d’ÉcoConfort 91</h2><p>ÉcoConfort 91 est un site indépendant d’orientation sur la rénovation énergétique. Le questionnaire vous aide à préparer vos démarches et à trouver les ressources officielles.</p></div>
+<section class="wrap content" id="travaux"><h2>Quels travaux envisagez-vous&nbsp;?</h2><div class="cards cards-photos">
+<article><img class="card-photo" src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&amp;fit=crop&amp;w=720&amp;q=82" alt="" width="720" height="420" loading="lazy" decoding="async"><div class="card-copy"><h3>Isolation</h3><p>Combles, murs ou planchers. Repérez les zones de déperdition avant de choisir les travaux.</p></div></article>
+<article><img class="card-photo" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=720&amp;q=82" alt="" width="720" height="420" loading="lazy" decoding="async"><div class="card-copy"><h3>Chauffage</h3><p>Pour dimensionner une pompe à chaleur ou remplacer un équipement, tenez compte de l’isolation et du chauffage existant.</p></div></article>
+<article><img class="card-photo" src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&amp;fit=crop&amp;w=720&amp;q=82" alt="" width="720" height="420" loading="lazy" decoding="async"><div class="card-copy"><h3>Rénovation d’ensemble</h3><p>Coordonnez isolation, chauffage et ventilation selon les besoins du logement et les objectifs de performance.</p></div></article></div></section>
+<section class="band" id="apropos"><div class="wrap content about"><div><h2>À propos d’ÉcoConfort 91</h2><p>ÉcoConfort 91 est un site indépendant d’orientation sur la rénovation énergétique. Le questionnaire vous aide à préparer vos démarches et à trouver les ressources officielles.</p><img class="section-photo" src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&amp;fit=crop&amp;w=960&amp;q=82" alt="" width="960" height="420" loading="lazy" decoding="async"></div>
 <div><h3>Questions fréquentes</h3><details><summary>Le résultat confirme-t-il mon droit à une aide&nbsp;?</summary><p>Il indique des pistes. Les organismes compétents examinent votre dossier selon les règles applicables à votre projet.</p></details><details><summary>Puis-je signer un devis tout de suite&nbsp;?</summary><p>Vérifiez d’abord le calendrier de chaque aide. Certaines démarches doivent être effectuées avant de signer un devis ou de commencer les travaux.</p></details></div>
 </div></section>
 </main>
@@ -152,17 +175,72 @@ function getGuidance({postal, occupancy, residence, age, work, stage}) {
 }
 
 
+const iconPaths = {
+  house:'M3 10.5 12 3l9 7.5V21H3z M9 21v-7h6v7',
+  key:'M14.5 13a5 5 0 1 0-3.5-3.5L3 17v4h4v-3h3v-3z M16 8h.01',
+  landlord:'M3 10.5 12 3l9 7.5V21H3z M9 15h6m-3-3v6',
+  building:'M5 22V3h14v19M2 22h20 M9 7h.01M15 7h.01M9 11h.01M15 11h.01M9 15h.01M15 15h.01M10 22v-3h4v3',
+  pin:'M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
+  map:'m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15',
+  globe:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z M3 12h18 M12 3a16 16 0 0 0 0 18 16 16 0 0 0 0-18z',
+  sun:'M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
+  help:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2m0 3h.01',
+  calendar:'M4 6h16v15H4z M4 10h16 M8 3v5m8-5v5 M8 14h2m4 0h2m-8 3h2',
+  clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z M12 6v6l4 2',
+  person:'M15 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0z M5 21v-2a7 7 0 0 1 14 0v2',
+  group:'M13 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0z M3 21v-2a7 7 0 0 1 14 0v2 M17 4a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 5v2',
+  heat:'M4 9h16v10H4z M7 5v1m5-1v1m5-1v1M8 12v4m4-4v4m4-4v4M7 19v2m10-2v2',
+  layers:'m12 3 9 5-9 5-9-5z M3 12l9 5 9-5m-18 4 9 5 9-5',
+  wind:'M3 8h11a2.5 2.5 0 1 0-2.5-2.5M3 12h16a2.5 2.5 0 1 1-2.5 2.5M3 16h8a2.5 2.5 0 1 1-2.5 2.5',
+  solar:'M5 9h14l2 8H3z M12 9v8M4 13h16m-8 4v4m-4 0h8 M12 3v2m-5-1 1 2m9-2-1 2',
+  plan:'M4 3h12l4 4v14H4z M8 9h5m-5 4h8m-8 4h8',
+  check:'M4 4h16v16H4z m4 8 3 3 5-6',
+  tool:'m14 5 5 5-3 3-2-2-9 9-2-2 9-9-2-2z'
+};
+
+const questionIcons = {
+  occupancy:['house','landlord','key'],
+  housing:['house','building'],
+  postal:['pin','map','globe'],
+  residence:['house','sun','help'],
+  age:['calendar','clock','house','help'],
+  household:['person','group','group','group','group','help'],
+  work:['heat','layers','wind','solar','tool','help'],
+  stage:['help','plan','check','tool']
+};
+
+function makeIcon(name) {
+  const badge = document.createElement('span');
+  badge.className = 'choice-icon';
+  badge.setAttribute('aria-hidden', 'true');
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '1.65');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  const path = document.createElementNS(ns, 'path');
+  path.setAttribute('d', iconPaths[name]);
+  svg.append(path);
+  badge.append(svg);
+  return badge;
+}
+
 function showQuestion(focus = true) {
   const question = questions[step];
   field('step').textContent = 'Question ' + (step + 1) + ' sur ' + questions.length;
   field('progress').max = questions.length;
   field('progress').value = step + 1;
   field('question').textContent = question.title;
-  field('options').replaceChildren(...question.choices.map(([value, label]) => {
+  field('options').replaceChildren(...question.choices.map(([value, label], index) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'choice';
-    button.textContent = label;
+    const text = document.createElement('span');
+    text.textContent = label;
+    button.append(makeIcon(questionIcons[question.id][index]), text);
     button.setAttribute('aria-pressed', String(answers[question.id] === value));
     button.addEventListener('click', () => {
       if (questions[step] !== question) return;
