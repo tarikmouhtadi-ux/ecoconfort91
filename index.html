@@ -105,36 +105,67 @@ body{background:#f7fbf6}
 .privacy-details{max-width:50rem}
 .privacy-details p{color:var(--muted)}
 @media(max-width:700px){.privacy-banner .wrap{align-items:flex-start;flex-direction:column;gap:.65rem}.privacy-banner p{font-size:.9rem}.privacy-actions .button{padding:.45rem .85rem}}
+
+.content-lead{max-width:65ch;color:var(--muted);font-size:1.08rem}
+.card-copy .practical{margin:.9rem 0 0;padding-top:.8rem;border-top:1px solid var(--line)}
+.aid-kind{font-size:.9rem;font-weight:750;color:#376b50;margin-bottom:.6rem}
+.aid-links{display:flex;flex-wrap:wrap;gap:.35rem 1rem}
+.preparation{display:grid;grid-template-columns:1fr 1.35fr;gap:clamp(1.2rem,5vw,4rem)}
+.preparation ol{margin:0;padding-left:1.5rem}
+.preparation li{padding:0 0 1rem .35rem;margin-bottom:1rem;border-bottom:1px solid var(--line)}
+.preparation li::marker{font-weight:800;color:#376b50}
+.preparation li p{margin:.35rem 0 0;color:var(--muted)}
+.result-next{background:var(--pale);padding:.9rem 1rem;border-radius:.6rem;margin:1.1rem 0}
+.result-next h4{margin:0 0 .35rem;font-size:1.04rem}
+.result-next p{margin:0}
+@media(max-width:700px){.preparation{grid-template-columns:1fr}}
 </style>
 </head>
 <body id="accueil">
 <header><div class="wrap header"><a class="brand" href="#accueil"><span class="mark" aria-hidden="true"></span><span>ÉcoConfort<strong>91</strong></span></a>
-<nav aria-label="Navigation principale"><a href="#accueil">Accueil</a><a href="#aides">Les aides</a><a href="#travaux">Les travaux</a><a href="#apropos">À propos</a></nav>
+<nav aria-label="Navigation principale"><a href="#accueil">Accueil</a><a href="#aides">Les aides</a><a href="#travaux">Les travaux</a><a href="#demarches">Avant le devis</a><a href="#apropos">À propos</a></nav>
 <a class="button" href="#simulateur">Tester mes aides</a></div></header>
 <main>
 <div class="wrap hero">
-<div><p class="eyebrow">Rénovation énergétique</p><h1>Quelles aides pour vos travaux&nbsp;?</h1><p class="intro">Isolation, chauffage ou rénovation d’ensemble. Identifiez les dispositifs à explorer selon votre logement, votre foyer et votre projet.</p>
+<div><p class="eyebrow">Rénovation énergétique</p><h1>Quelles aides pour vos travaux&nbsp;?</h1><p class="intro">Vous préparez une isolation, un changement de chauffage ou une rénovation complète&nbsp;? Repérez les aides à vérifier et la prochaine démarche à faire avant d’engager vos travaux.</p>
 <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Maison individuelle entourée de verdure" width="720" height="350"></div>
 <section class="quiz" id="simulateur" aria-labelledby="quiz-title">
-<div class="quiz-top"><h2 id="quiz-title">Vérifiez votre situation</h2><p>Choisissez une réponse pour passer à la question suivante.</p></div>
+<div class="quiz-top"><h2 id="quiz-title">Vérifiez votre situation</h2><p>Répondez à huit questions pour obtenir des pistes adaptées à votre projet.</p></div>
 <div class="quiz-body">
 <div id="questionnaire" hidden><p class="step" id="step"></p><progress id="progress" aria-label="Progression"></progress><h3 id="question" tabindex="-1"></h3><div id="options" class="options" role="group" aria-labelledby="question"></div><button class="back" id="back" type="button" hidden>Question précédente</button></div>
-<div id="result" hidden><h3 id="result-title" tabindex="-1">Les aides à explorer</h3><p id="summary"></p><ul id="guidance"></ul><p>Confirmez les critères et les montants applicables à votre foyer avec le simulateur officiel.</p><a class="button" href="https://france-renov.gouv.fr/aides/simulation">Vérifier avec France Rénov’</a><br><button class="back" id="edit" type="button">Revoir mes réponses</button></div>
+<div id="result" hidden><h3 id="result-title" tabindex="-1">Les aides à explorer</h3><p id="summary"></p><ul id="guidance"></ul><div class="result-next"><h4>Votre prochaine démarche</h4><p id="next-step"></p></div><p id="result-resource-note">Pour vérifier les montants, munissez-vous de votre dernier avis d’imposition et de la commune du logement.</p><a class="button" id="result-resource" href="https://france-renov.gouv.fr/aides/simulation">Estimer mes aides sur France Rénov’</a><br><button class="back" id="edit" type="button">Revoir mes réponses</button></div>
 <noscript><p><a href="https://france-renov.gouv.fr/aides/simulation">Consulter le simulateur officiel France Rénov’</a></p></noscript>
 <div class="quiz-foot"><p>Test indicatif et gratuit. Vos réponses restent dans cette page. Aucune coordonnée demandée.</p></div>
 </div></section>
 </div>
-<section class="band" id="aides"><div class="wrap content"><div class="section-intro"><div><h2>Les aides à connaître</h2><p>Repérez les dispositifs à vérifier avant de préparer votre budget et de demander des devis.</p></div><img class="section-photo" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&amp;fit=crop&amp;w=960&amp;q=82" alt="" width="960" height="420" loading="lazy" decoding="async"></div><div class="cards">
-<article><h3>MaPrimeRénov’</h3><p>Une aide publique pour certains travaux ciblés ou une rénovation d’ampleur, selon le logement et le projet.</p><a href="https://france-renov.gouv.fr/aides/mpr">Voir les critères</a></article>
-<article><h3>Certificats d’économies d’énergie</h3><p>Des primes proposées par les fournisseurs d’énergie pour certains travaux, sous conditions.</p><a href="https://mesaides.france-renov.gouv.fr/aides/cee">Comprendre les CEE</a></article>
-<article><h3>Éco-prêt à taux zéro</h3><p>Un prêt sans intérêts pour financer des travaux éligibles. Vérifiez les conditions auprès d’une banque participante.</p><a href="https://www.service-public.fr/particuliers/vosdroits/F19905">Consulter les conditions</a></article>
+<section class="band" id="aides"><div class="wrap content"><div class="section-intro"><div><h2>Les aides à connaître</h2><p>Identifiez ce qui relève d’une subvention, d’une prime énergie ou d’un prêt. Vérifiez ensuite les conditions de chaque dispositif et les possibilités de cumul.</p></div><img class="section-photo" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&amp;fit=crop&amp;w=960&amp;q=82" alt="" width="960" height="420" loading="lazy" decoding="async"></div><div class="cards">
+<article><p class="aid-kind">Aide publique</p><h3>MaPrimeRénov’</h3><p>Le parcours par geste concerne certains travaux ciblés. Le parcours d’ampleur concerne un ensemble de travaux dont l’audit doit démontrer un gain d’au moins deux classes énergétiques. Le choix du parcours dépend notamment du projet, du logement et des ressources.</p><div class="aid-links"><a href="https://france-renov.gouv.fr/aides/mpr">Par geste</a><a href="https://france-renov.gouv.fr/aides/maprimerenov-renovation-ampleur">Rénovation d’ampleur</a></div></article>
+<article><p class="aid-kind">Prime des fournisseurs d’énergie</p><h3>Certificats d’économies d’énergie</h3><p>Les primes CEE peuvent concerner les propriétaires et les locataires, en résidence principale ou secondaire, pour un logement de plus de deux ans. Comparez les offres pour les mêmes travaux et vérifiez la démarche avant de signer le devis.</p><a href="https://mesaides.france-renov.gouv.fr/aides/cee">Consulter les conditions des CEE</a></article>
+<article><p class="aid-kind">Prêt sans intérêts</p><h3>Éco-prêt à taux zéro</h3><p>L’éco-PTZ peut financer tout ou partie du coût des travaux éligibles. Il est accessible sans condition de ressources, sous réserve d’acceptation par une banque participante qui examine votre capacité de remboursement.</p><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F19905">Consulter les conditions du prêt</a></article>
+<article><p class="aid-kind">Aide collective</p><h3>MaPrimeRénov’ Copropriété</h3><p>Si le projet concerne la façade, la toiture ou le chauffage collectif, parlez-en au syndic. L’aide peut couvrir des travaux collectifs, sous conditions, et le syndic dépose la demande au nom de la copropriété.</p><a href="https://france-renov.gouv.fr/aides/maprimerenov-copropriete">Voir le parcours copropriété</a></article>
+<article><p class="aid-kind">Aides selon votre commune</p><h3>Aides locales</h3><p>Une commune, une intercommunalité ou un département peut proposer son propre dispositif. Si votre logement est en Essonne, recherchez les aides par commune puis vérifiez les règles de cumul avec les autres dispositifs.</p><a href="https://france-renov.gouv.fr/aides/collectivites-locales">Rechercher des aides locales</a></article>
 </div></div></section>
-<section class="wrap content" id="travaux"><h2>Quels travaux envisagez-vous&nbsp;?</h2><div class="cards cards-photos">
-<article><img class="card-photo" src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&amp;fit=crop&amp;w=720&amp;q=82" alt="" width="720" height="420" loading="lazy" decoding="async"><div class="card-copy"><h3>Isolation</h3><p>Combles, murs ou planchers. Repérez les zones de déperdition avant de choisir les travaux.</p></div></article>
-<article><img class="card-photo" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=720&amp;q=82" alt="" width="720" height="420" loading="lazy" decoding="async"><div class="card-copy"><h3>Chauffage</h3><p>Pour dimensionner une pompe à chaleur ou remplacer un équipement, tenez compte de l’isolation et du chauffage existant.</p></div></article>
-<article><img class="card-photo" src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&amp;fit=crop&amp;w=720&amp;q=82" alt="" width="720" height="420" loading="lazy" decoding="async"><div class="card-copy"><h3>Rénovation d’ensemble</h3><p>Coordonnez isolation, chauffage et ventilation selon les besoins du logement et les objectifs de performance.</p></div></article></div></section>
+<section class="wrap content" id="travaux"><h2>Quels travaux envisager&nbsp;?</h2><p class="content-lead">Le bon ordre dépend des points faibles du logement. Pour un projet qui combine plusieurs postes, regardez ensemble les besoins de chauffage, les pertes de chaleur et le renouvellement de l’air.</p><div class="cards cards-photos">
+<article><img class="card-photo" src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&amp;fit=crop&amp;w=720&amp;q=82" alt="" width="720" height="420" loading="lazy" decoding="async"><div class="card-copy"><h3>Isolation</h3><p>Combles, murs, planchers ou fenêtres. Faites identifier les zones les moins bien isolées et vérifiez comment l’air sera renouvelé une fois les travaux terminés.</p><p class="practical"><strong>Sur le devis</strong> · Surface traitée, matériau et résistance thermique.</p></div></article>
+<article><img class="card-photo" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=720&amp;q=82" alt="" width="720" height="420" loading="lazy" decoding="async"><div class="card-copy"><h3>Chauffage</h3><p>Avant de remplacer une chaudière ou de choisir une pompe à chaleur, vérifiez les besoins du logement après les travaux d’isolation envisagés et la compatibilité avec les radiateurs existants.</p><p class="practical"><strong>Sur le devis</strong> · Puissance, équipement proposé, mise en service et entretien.</p></div></article>
+<article><img class="card-photo" src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&amp;fit=crop&amp;w=720&amp;q=82" alt="" width="720" height="420" loading="lazy" decoding="async"><div class="card-copy"><h3>Rénovation d’ensemble</h3><p>Un audit énergétique permet de comparer des scénarios qui associent isolation, ventilation et chauffage. Regardez le gain énergétique, le coût total et le reste à payer pour chaque scénario.</p><p class="practical"><strong>À préparer</strong> · DPE si disponible, factures d’énergie et devis détaillés.</p></div></article></div></section>
+<section class="wrap content preparation" id="demarches" aria-labelledby="demarches-title">
+<div><h2 id="demarches-title">Avant de signer un devis</h2><p class="content-lead">Préparez le projet dans le bon ordre pour comparer les offres et vérifier ce qu’il vous restera à payer.</p><a class="button" href="https://france-renov.gouv.fr/preparer-projet/trouver-conseiller">Trouver un conseiller France Rénov’</a></div>
+<ol>
+<li><strong>Définissez la priorité du logement.</strong><p>Relevez le système de chauffage, les pièces difficiles à chauffer et les signes d’humidité. Si vous avez un DPE, utilisez-le comme point de départ. Pour une rénovation d’ampleur, l’audit aide à comparer les scénarios de travaux.</p></li>
+<li><strong>Comparez plusieurs devis sur le même périmètre.</strong><p>Faites préciser les surfaces, les matériaux ou la référence des appareils, la main-d’œuvre et les postes inclus. Vérifiez la qualification de l’entreprise pour les travaux concernés dans <a href="https://france-renov.gouv.fr/annuaire-rge/recherche">l’annuaire officiel RGE</a>.</p></li>
+<li><strong>Vérifiez les aides et leur calendrier.</strong><p>Préparez votre dernier avis d’imposition et votre devis détaillé. Selon le dispositif, vous devez accepter l’offre de prime ou déposer le dossier avant la signature du devis ou avant le début des travaux.</p></li>
+</ol>
+</section>
 <section class="band" id="apropos"><div class="wrap content about"><div><h2>À propos d’ÉcoConfort 91</h2><p>ÉcoConfort 91 est un site indépendant d’orientation sur la rénovation énergétique. Le questionnaire vous aide à préparer vos démarches et à trouver les ressources officielles.</p><img class="section-photo" src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&amp;fit=crop&amp;w=960&amp;q=82" alt="" width="960" height="420" loading="lazy" decoding="async"></div>
-<div><h3>Questions fréquentes</h3><details><summary>Le résultat confirme-t-il mon droit à une aide&nbsp;?</summary><p>Il indique des pistes. Les organismes compétents examinent votre dossier selon les règles applicables à votre projet.</p></details><details><summary>Puis-je signer un devis tout de suite&nbsp;?</summary><p>Vérifiez d’abord le calendrier de chaque aide. Certaines démarches doivent être effectuées avant de signer un devis ou de commencer les travaux.</p></details></div>
+<div><h3>Questions fréquentes</h3>
+<details><summary>Quels revenus dois-je utiliser pour la simulation officielle&nbsp;?</summary><p>Munissez-vous de votre dernier avis d’imposition et repérez le revenu fiscal de référence. Les barèmes tiennent compte de la composition du foyer et distinguent notamment l’Île-de-France des autres régions métropolitaines.</p></details>
+<details><summary>Puis-je cumuler plusieurs aides&nbsp;?</summary><p>C’est possible selon le dispositif et le projet. Déclarez les aides déjà sollicitées lors de la simulation. Certains cumuls sont plafonnés, et les règles varient notamment entre le parcours par geste et la rénovation d’ampleur.</p></details>
+<details><summary>Quelle démarche si je suis locataire&nbsp;?</summary><p>Pour des travaux qui modifient le logement, parlez du projet à votre bailleur. Certaines primes CEE sont ouvertes aux locataires sous conditions. Pour MaPrimeRénov’ individuelle, la demande relève du propriétaire.</p></details>
+<details><summary>Comment savoir si mon devis est compatible avec les aides&nbsp;?</summary><p>Vérifiez les critères techniques, la qualification RGE pour le type de travaux et le calendrier de dépôt. Si le devis est déjà signé, indiquez la date de signature à un conseiller France Rénov’ pour savoir quelles démarches restent possibles.</p></details>
+<details><summary>Quelle différence entre un DPE et un audit énergétique&nbsp;?</summary><p>Le DPE attribue une classe énergétique au logement. L’audit examine des scénarios de travaux, leur coût estimé et la performance attendue. Il est demandé pour le parcours MaPrimeRénov’ d’ampleur. <a href="https://france-renov.gouv.fr/preparer-projet/dpe-audit">Comprendre le DPE et l’audit</a></p></details>
+<details><summary>Que signifie le résultat du questionnaire&nbsp;?</summary><p>Il vous indique les dispositifs à vérifier et une prochaine démarche selon vos réponses. L’organisme qui instruit votre dossier confirme ensuite l’éligibilité et le montant accordé.</p></details>
+</div>
 </div></section>
 <section class="wrap content" id="confidentialite" aria-labelledby="privacy-title"><div class="privacy-details">
 <h2 id="privacy-title">Confidentialité</h2>
@@ -164,36 +195,61 @@ const field = (id) => document.getElementById(id);
 const answers = {};
 let step = 0;
 
-function getGuidance({postal, occupancy, residence, age, work, stage}) {
+function getGuidance({postal, occupancy, residence, age, work, housing}) {
   const guidance = [];
   const overseas = postal === 'overseas';
 
   if (work === 'solar') {
-    guidance.push('Photovoltaïque : vérifiez la prime à l’autoconsommation et les conditions de vente du surplus. Ces dispositifs sont propres à la production d’électricité solaire.');
-  } else {
-    if (occupancy === 'tenant') {
-      guidance.push('MaPrimeRénov’ : les aides individuelles sont destinées aux propriétaires. Parlez du projet à votre bailleur.');
-    } else if (residence === 'second') {
-      guidance.push('MaPrimeRénov’ : vérifiez la condition de résidence principale. Les certificats d’économies d’énergie peuvent aussi concerner une résidence secondaire.');
-    } else if (residence === 'main' && age === 'old' && !overseas) {
-      guidance.push(work === 'whole'
-        ? 'MaPrimeRénov’ : explorez le parcours de rénovation d’ampleur. Un audit permet de vérifier le gain énergétique attendu.'
-        : 'MaPrimeRénov’ : vérifiez les travaux couverts et les conditions de ressources correspondant à votre projet.');
-    } else {
-      guidance.push('MaPrimeRénov’ : vérifiez les conditions d’ancienneté, d’occupation et les éventuelles exceptions selon votre territoire.');
-    }
-
-    guidance.push(age === 'new'
-      ? 'Certificats d’économies d’énergie (CEE) : le logement doit généralement avoir plus de deux ans.'
-      : 'Certificats d’économies d’énergie (CEE) : vérifiez si vos travaux ouvrent droit à une prime d’un fournisseur d’énergie.');
+    guidance.push('Photovoltaïque — pour une nouvelle demande de raccordement depuis le 5 juin 2026, la prime à l’autoconsommation a été supprimée. Vérifiez les conditions de TVA et de vente du surplus pour votre installation.');
+    return guidance;
   }
 
-  if (stage === 'signed' || stage === 'started') {
-    guidance.push('Vous avez déjà engagé le projet. Vérifiez rapidement les conditions de calendrier : certaines démarches doivent être effectuées avant la signature du devis ou le début des travaux.');
+  if (occupancy === 'tenant') {
+    guidance.push('MaPrimeRénov’ individuelle — la demande relève du propriétaire. Vous pouvez discuter du projet avec votre bailleur et vérifier les CEE accessibles aux locataires.');
+  } else if (residence === 'second') {
+    guidance.push('MaPrimeRénov’ individuelle — le logement doit être occupé à titre de résidence principale. Explorez les dispositifs ouverts aux résidences secondaires, comme certaines offres CEE.');
+  } else if (residence === 'main' && age === 'old' && !overseas) {
+    guidance.push(work === 'whole'
+      ? 'MaPrimeRénov’ d’ampleur — vérifiez la classe énergétique de départ. En métropole, le dispositif vise les logements classés E, F ou G et l’audit doit démontrer un gain d’au moins deux classes.'
+      : 'MaPrimeRénov’ par geste — vérifiez si le poste de travaux est couvert et préparez le revenu fiscal de référence du foyer pour connaître le barème applicable.');
+  } else {
+    guidance.push('MaPrimeRénov’ — vérifiez l’usage du logement, son ancienneté et les éventuelles exceptions. Les règles peuvent différer entre la métropole et l’Outre-mer.');
+  }
+
+  if (age === 'new') {
+    guidance.push('Primes CEE — le logement doit avoir plus de deux ans pour ce dispositif.');
+  } else if (age === 'unknown') {
+    guidance.push('Primes CEE — vérifiez d’abord l’ancienneté du logement. Au-delà de deux ans, comparez les offres adaptées à vos travaux.');
+  } else {
+    guidance.push('Primes CEE — comparez les offres pour le même poste de travaux et vérifiez les exigences techniques indiquées par chaque fournisseur.');
+  }
+
+  if (housing === 'apartment' && occupancy !== 'tenant') {
+    guidance.push('Copropriété — si les travaux concernent les parties communes ou un équipement collectif, vérifiez les aides avec le syndic.');
   }
   return guidance;
 }
 
+function getNextStep({stage, work, occupancy}) {
+  if (stage === 'signed' || stage === 'started') {
+    return 'Rassemblez le devis, sa date de signature et la date de début des travaux. Faites vérifier les démarches encore possibles par un conseiller France Rénov’.';
+  }
+  if (occupancy === 'tenant') {
+    return 'Présentez votre projet au bailleur pour convenir des travaux, de la personne qui demandera les devis et de celle qui déposera les demandes d’aide.';
+  }
+  if (stage === 'quote') {
+    return 'Gardez votre devis non signé le temps de vérifier la qualification de l’entreprise, les conditions techniques et les démarches à faire avant engagement.';
+  }
+  const projectSteps = {
+    heat:'Demandez un dimensionnement du chauffage selon les besoins du logement et les radiateurs existants. Si vous prévoyez d’isoler, faites intégrer ces travaux au calcul.',
+    insulation:'Repérez les parois à traiter en priorité et faites préciser sur les devis la surface, le matériau et les caractéristiques de l’isolant. Vérifiez aussi la ventilation.',
+    air:'Identifiez la source de l’humidité et faites contrôler les entrées d’air et les bouches d’extraction pour choisir le bon système.',
+    solar:'Comparez la production estimée à vos usages en journée. Vérifiez l’ombrage, le raccordement et les modalités de valorisation du surplus avant de choisir la puissance.',
+    whole:'Munissez-vous de votre DPE si vous en avez un et renseignez-vous sur l’audit énergétique. Comparez le coût et le gain attendu de plusieurs scénarios.',
+    unknown:'Rassemblez votre dernier avis d’imposition, vos factures d’énergie et votre DPE si vous en avez un. Ces documents vous aideront à préciser les travaux à prioriser.'
+  };
+  return projectSteps[work];
+}
 
 const iconPaths = {
   house:'M3 10.5 12 3l9 7.5V21H3z M9 21v-7h6v7',
@@ -276,7 +332,7 @@ function showQuestion(focus = true) {
 }
 
 function showResult() {
-  const labels = ['housing','postal','work'].map((id) => {
+  const labels = ['occupancy', 'housing', 'postal', 'work'].map((id) => {
     return questions.find((question) => question.id === id).choices.find(([value]) => value === answers[id])[1];
   });
   field('summary').textContent = labels.join(' · ');
@@ -285,6 +341,14 @@ function showResult() {
     item.textContent = message;
     return item;
   }));
+  field('next-step').textContent = getNextStep(answers);
+  const solar = answers.work === 'solar';
+  const resource = field('result-resource');
+  resource.href = solar
+    ? 'https://www.economie.gouv.fr/particuliers/faire-des-economies-denergie/installation-de-panneaux-solaires-vous-avez-droit-des-aides'
+    : 'https://france-renov.gouv.fr/aides/simulation';
+  resource.textContent = solar ? 'Vérifier les règles du photovoltaïque' : 'Estimer mes aides sur France Rénov’';
+  field('result-resource-note').hidden = solar;
   field('questionnaire').hidden = true;
   field('result').hidden = false;
   field('result-title').focus();
