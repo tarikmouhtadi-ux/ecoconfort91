@@ -2,148 +2,128 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ÉcoConfort 91 | Rénovation énergétique en Essonne</title>
-<meta name="description" content="Identifiez les travaux de rénovation énergétique à envisager pour votre logement en Essonne.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ÉcoConfort 91 | Les aides pour votre rénovation énergétique</title>
+<meta name="description" content="Identifiez les aides à explorer pour votre rénovation énergétique avec le questionnaire indépendant ÉcoConfort 91.">
 <style>
-:root{color-scheme:light;--ink:#17362c;--paper:#f5f7ef;--lime:#d7ef92;--muted:#456053;--line:#dce4d7}
+:root{--ink:#142f28;--green:#174b3c;--muted:#465e54;--lime:#d9f095;--line:#dbe5dc;--pale:#eff4ee;--white:#fff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
-a{color:inherit}
-.wrap{width:min(1160px,calc(100% - 2.5rem));margin:auto}
-header .wrap,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.2rem 0}
-.brand{font-weight:850;letter-spacing:-.045em;font-size:1.45rem;text-decoration:none}
-.brand span{color:#487b49}
-.nav{font-weight:700;text-underline-offset:.3em}
-.hero{background:#17362c;color:#fff;border-radius:1.75rem;overflow:hidden;display:grid;grid-template-columns:1.1fr 1fr;min-height:440px}
-.hero-copy{padding:clamp(1.8rem,5vw,4.5rem);align-self:center}
-.location{color:var(--lime);font-weight:700;margin:0 0 1rem}
-h1,h2,h3,p{margin-top:0}
-h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.04;letter-spacing:-.04em}
-h1{font-size:clamp(2.8rem,6vw,5.2rem);margin-bottom:1.25rem}
-h2{font-size:clamp(2rem,4.2vw,3.4rem);margin-bottom:1rem}
-.hero-copy>p:not(.location){max-width:32rem;color:#e5eee5}
-.hero img{display:block;width:100%;height:100%;min-height:260px;object-fit:cover}
-.button{display:inline-block;background:var(--lime);color:#183426;border:0;border-radius:.55rem;padding:.85rem 1.2rem;text-decoration:none;font:inherit;font-weight:800;cursor:pointer}
-.button:hover{background:#e4f6b1}
-:focus-visible{outline:3px solid #50834c;outline-offset:4px}
-section{padding-top:clamp(2.5rem,7vw,5.5rem)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-article,.panel{background:#fff;border:1px solid var(--line);border-radius:1.15rem;padding:1.45rem}
-article h3{margin-bottom:.4rem}
-article p,.hint,.intro,footer{color:var(--muted)}
-article p{margin-bottom:0}
-.contact{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(1.2rem,6vw,4rem);padding-bottom:3.5rem}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
-label{display:grid;gap:.35rem;font-weight:700}
-input,select{width:100%;padding:.72rem;border:1px solid #879a8d;border-radius:.45rem;background:#fff;color:var(--ink);font:inherit}
-select{appearance:none;padding-right:2rem;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}
-.hint{font-size:.925rem}
-footer{border-top:1px solid var(--line)}
-@media(max-width:760px){.hero,.contact{grid-template-columns:1fr}.hero img{height:280px}.cards{grid-template-columns:1fr}}
-@media(max-width:455px){.fields{grid-template-columns:1fr}}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f8faf5;color:var(--ink);font:1rem/1.6 "DM Sans",system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.25em}
+h1,h2,h3,p{margin:0 0 1rem}
+h1,h2{line-height:1.05;letter-spacing:-.055em}
+h1{font-size:clamp(2.65rem,5.2vw,5rem);margin-bottom:1.25rem}
+h2{font-size:clamp(2rem,3.7vw,3.2rem)}
+h3{line-height:1.2}
+:focus-visible{outline:3px solid #2a7658;outline-offset:4px}
 [hidden]{display:none!important}
-fieldset{min-width:0;border:0;padding:0;margin:0}
-legend{font-weight:800;font-size:1.45rem;margin-bottom:1rem}
-.progress-label{display:grid;gap:.4rem;margin-bottom:1.15rem;color:var(--muted);font-weight:700}
-progress{width:100%;height:.55rem;accent-color:#487b49}
-.location-tag{font-weight:800;color:#487b49;margin-bottom:.7rem}
-.actions{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
-.secondary{background:#fff;color:var(--ink);border:1px solid #879a8d;border-radius:.55rem;padding:.8rem 1rem;font:inherit;font-weight:750;cursor:pointer}
-#guidance{padding-left:1.25rem}
-#guidance li{margin-bottom:.6rem}
+.wrap{width:min(1180px,calc(100% - 3rem));margin-inline:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.header{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:1.25rem}
+.brand{display:inline-flex;align-items:center;gap:.65rem;font-size:1.35rem;line-height:1;font-weight:850;letter-spacing:-.045em;white-space:nowrap;text-decoration:none}
+.brand strong{color:#437052;margin-left:.12em}
+.mark{display:block;position:relative;width:43px;height:43px;border-radius:13px;background:var(--green);flex:none}
+.mark::before{content:"";position:absolute;inset:9px 9px 9px 8px;background:#f8faf5;clip-path:polygon(0 43%,50% 0,100% 43%,89% 55%,84% 50%,84% 100%,59% 100%,59% 68%,39% 68%,39% 100%,16% 100%,16% 50%,11% 55%)}
+.mark::after{content:"";position:absolute;width:13px;height:8px;background:var(--lime);right:5px;top:7px;border-radius:100% 0 100% 0;transform:rotate(-16deg);box-shadow:0 0 0 2px var(--green)}
+nav{display:flex;align-items:center;gap:clamp(.75rem,2vw,1.65rem)}
+nav a{font-weight:650;text-decoration:none;white-space:nowrap}
+nav a:hover{text-decoration:underline}
+.button{display:inline-block;background:var(--green);color:#fff;border:0;border-radius:.6rem;padding:.75rem 1.05rem;font:inherit;font-weight:750;text-decoration:none;cursor:pointer}
+.button:hover{background:#0f392d}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:clamp(2rem,5vw,5rem);padding:clamp(2.3rem,6vw,5.5rem) 0}
+.eyebrow{color:#376b50;font-weight:800;margin-bottom:.85rem}
+.intro{color:var(--muted);max-width:31rem;font-size:1.12rem}
+.hero img{display:block;width:100%;height:clamp(165px,22vw,250px);object-fit:cover;object-position:center 53%;border-radius:1rem;margin-top:1.7rem}
+.quiz{background:var(--white);border:1px solid var(--line);border-radius:1.2rem;overflow:hidden;box-shadow:0 18px 42px #14362a13;scroll-margin-top:1rem}
+.quiz-top{background:var(--green);color:#fff;padding:1.6rem clamp(1.2rem,3vw,2rem)}
+.quiz-top h2{font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:.45rem}
+.quiz-top p{margin:0;color:#e2f0e5}
+.quiz-body{padding:clamp(1.2rem,3vw,2rem)}
+.quiz-body h3{font-size:1.5rem;margin:1.15rem 0 1rem}
+.step{font-size:.9rem;color:var(--muted);font-weight:700;margin:0 0 .5rem}
+progress{width:100%;height:8px;display:block;border:0;border-radius:9px;overflow:hidden;accent-color:#438160;background:var(--pale)}
+progress::-webkit-progress-bar{background:var(--pale)}
+progress::-webkit-progress-value{background:#438160}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.choice{display:flex;align-items:center;justify-content:space-between;gap:.6rem;text-align:left;min-height:62px;padding:.7rem .85rem;border:1px solid #aebfb1;border-radius:.65rem;background:#f8faf6;color:var(--ink);font:inherit;font-weight:730;cursor:pointer}
+.choice::after{content:"";width:.8rem;height:.8rem;border:1px solid #577567;border-radius:50%;flex:none}
+.choice:hover,.choice[aria-pressed="true"]{background:#edf5df;border-color:#427656}
+.choice[aria-pressed="true"]::after{box-shadow:inset 0 0 0 3px #edf5df;background:#356a49}
+.quiz-foot{border-top:1px solid var(--line);margin-top:1.4rem;padding-top:1rem;color:var(--muted);font-size:.9rem}
+.quiz-foot p{margin:0}
+.back{padding:.3rem 0;margin:1rem 0 0;background:none;border:0;color:var(--green);font:inherit;font-weight:750;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+#result ul{padding-left:1.2rem}
+#result li{margin-bottom:.6rem}
+#summary{color:var(--muted)}
+.band{background:#eaf2e9;border-block:1px solid var(--line)}
+.content{padding-block:clamp(2.6rem,6vw,5rem)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.5rem}
+article{padding:1.3rem;background:#fff;border:1px solid var(--line);border-radius:.9rem}
+article p{color:var(--muted)}
+article a{font-weight:750}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+details{border-bottom:1px solid var(--line);padding:.85rem 0}
+summary{font-weight:750;cursor:pointer}
+details p{margin:.5rem 0 0;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:1.2rem 0;background:#fff}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+@media(max-width:850px){.header{flex-wrap:wrap;padding:1rem 0}.header nav{order:3;width:100%;flex-wrap:wrap}.hero{grid-template-columns:1fr;gap:1.5rem}.hero img{display:none}}
+@media(max-width:620px){.wrap{width:calc(100% - 2rem)}.cards,.about{grid-template-columns:1fr}.header>.button{font-size:.88rem}}
+@media(max-width:380px){.options{grid-template-columns:1fr}.header>.button{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
-<body>
-<header><div class="wrap"><a class="brand" href="./">ÉcoConfort<span> 91</span></a><a class="nav" href="#projet">Simuler mes aides</a></div></header>
-<main class="wrap">
-<div class="hero">
-<div class="hero-copy">
-<p class="location">Rénovation énergétique en Essonne</p>
-<h1>Un logement plus confortable, été comme hiver</h1>
-<p>Isolation, chauffage, ventilation… Identifiez les aides à explorer selon votre logement et vos travaux.</p>
-<a class="button" href="#projet">Tester mon éligibilité</a>
+<body id="accueil">
+<header><div class="wrap header"><a class="brand" href="#accueil"><span class="mark" aria-hidden="true"></span><span>ÉcoConfort<strong>91</strong></span></a>
+<nav aria-label="Navigation principale"><a href="#accueil">Accueil</a><a href="#aides">Les aides</a><a href="#travaux">Les travaux</a><a href="#apropos">À propos</a></nav>
+<a class="button" href="#simulateur">Tester mes aides</a></div></header>
+<main>
+<div class="wrap hero">
+<div><p class="eyebrow">Rénovation énergétique</p><h1>Quelles aides pour vos travaux&nbsp;?</h1><p class="intro">Isolation, chauffage ou rénovation d’ensemble. Identifiez les dispositifs à explorer selon votre logement, votre foyer et votre projet.</p>
+<img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Maison individuelle entourée de verdure" width="720" height="350"></div>
+<section class="quiz" id="simulateur" aria-labelledby="quiz-title">
+<div class="quiz-top"><h2 id="quiz-title">Vérifiez votre situation</h2><p>Choisissez une réponse pour passer à la question suivante.</p></div>
+<div class="quiz-body">
+<div id="questionnaire" hidden><p class="step" id="step"></p><progress id="progress" aria-label="Progression"></progress><h3 id="question" tabindex="-1"></h3><div id="options" class="options" role="group" aria-labelledby="question"></div><button class="back" id="back" type="button" hidden>Question précédente</button></div>
+<div id="result" hidden><h3 id="result-title" tabindex="-1">Les aides à explorer</h3><p id="summary"></p><ul id="guidance"></ul><p>Confirmez les critères et les montants applicables à votre foyer avec le simulateur officiel.</p><a class="button" href="https://france-renov.gouv.fr/aides/simulation">Vérifier avec France Rénov’</a><br><button class="back" id="edit" type="button">Revoir mes réponses</button></div>
+<noscript><p><a href="https://france-renov.gouv.fr/aides/simulation">Consulter le simulateur officiel France Rénov’</a></p></noscript>
+<div class="quiz-foot"><p>Test indicatif et gratuit. Vos réponses restent dans cette page. Aucune coordonnée demandée.</p></div>
+</div></section>
 </div>
-<img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Maison individuelle entourée de verdure" width="720" height="600">
-</div>
-<section aria-labelledby="travaux">
-<h2 id="travaux">Quels travaux envisager ?</h2>
-<div class="cards">
-<article><h3>Isolation</h3><p>Explorez l’isolation des combles, des murs ou du plancher pour limiter les pertes de chaleur.</p></article>
-<article><h3>Chauffage</h3><p>Évaluez les options de remplacement selon l’isolation, la surface et le système existant.</p></article>
-<article><h3>Ventilation</h3><p>Prévoyez le renouvellement de l’air, notamment si vous isolez ou changez vos fenêtres.</p></article>
-</div>
-</section>
-<section id="projet" class="contact" aria-labelledby="contact-title">
-<div>
-<p class="location-tag">Simulateur indépendant</p>
-<h2 id="contact-title">Quelles aides explorer pour vos travaux ?</h2>
-<p class="intro">Répondez à trois séries de questions. Vous obtiendrez des pistes adaptées à votre situation et un accès au simulateur officiel pour vérifier les montants.</p>
-<p class="hint">Vos réponses restent dans cette page. Vous pouvez consulter le résultat sans donner vos coordonnées.</p>
-</div>
-<div class="panel">
-<form id="simulation" hidden>
-<div class="progress-label"><span id="step-label"></span><progress id="progress" max="3" value="1" aria-label="Progression du questionnaire"></progress></div>
-<fieldset>
-<legend tabindex="-1">Votre logement</legend>
-<div class="fields">
-<label>Code postal<input id="postal" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="Ex. 91000" title="Saisissez cinq chiffres"></label>
-<label>Type de logement<select id="housing" required><option value="">Sélectionnez</option><option>Maison</option><option>Appartement</option></select></label>
-<label>Votre situation<select id="occupancy" required><option value="">Sélectionnez</option><option value="owner">Propriétaire occupant</option><option value="landlord">Propriétaire bailleur</option><option value="tenant">Locataire</option></select></label>
-<label>Usage du logement<select id="residence" required><option value="">Sélectionnez</option><option value="main">Résidence principale</option><option value="second">Résidence secondaire</option><option value="unknown">À confirmer</option></select></label>
-<label>Âge du logement<select id="age" required><option value="">Sélectionnez</option><option value="new">2 ans ou moins</option><option value="middle">Plus de 2 ans et moins de 15 ans</option><option value="old">15 ans ou plus</option><option value="unknown">Je ne sais pas</option></select></label>
-</div>
-</fieldset>
-<fieldset hidden>
-<legend tabindex="-1">Votre foyer</legend>
-<div class="fields">
-<label>Nombre de personnes dans le foyer<input id="household" type="number" min="1" step="1" required placeholder="Ex. 3"></label>
-<label>Revenu fiscal de référence (€)<input id="income" type="number" min="0" step="1" placeholder="Facultatif"></label>
-</div>
-<p class="hint">Retrouvez le revenu fiscal de référence sur votre avis d’imposition. Le barème applicable à votre foyer sera vérifié dans le simulateur officiel.</p>
-</fieldset>
-<fieldset hidden>
-<legend tabindex="-1">Votre projet</legend>
-<div class="fields">
-<label>Travaux envisagés<select id="work" required><option value="">Sélectionnez</option><option value="heat">Chauffage ou pompe à chaleur</option><option value="insulation">Isolation</option><option value="air">Ventilation</option><option value="solar">Panneaux solaires photovoltaïques</option><option value="whole">Rénovation de plusieurs postes</option><option value="unknown">Projet à définir</option></select></label>
-<label>Avancement<select id="stage" required><option value="">Sélectionnez</option><option value="idea">Je me renseigne</option><option value="quote">J’ai un devis non signé</option><option value="signed">J’ai signé un devis</option><option value="started">Les travaux ont commencé</option></select></label>
-</div>
-</fieldset>
-<div class="actions"><button id="previous" class="secondary" type="button" hidden>Retour</button><button id="next" class="button" type="submit">Continuer</button></div>
-</form>
-<noscript><p>Activez JavaScript pour utiliser le questionnaire ou <a href="https://france-renov.gouv.fr/aides/simulation">consultez le simulateur officiel</a>.</p></noscript>
-<div id="result" hidden>
-<h3 id="result-title" tabindex="-1">Vos pistes de financement</h3>
-<p id="summary" class="hint"></p>
-<ul id="guidance"></ul>
-<p class="hint">Ces pistes sont indicatives. Le simulateur officiel tient compte des barèmes et des critères propres à chaque dispositif.</p>
-<div class="actions"><a class="button" href="https://france-renov.gouv.fr/aides/simulation">Vérifier avec France Rénov’</a><button id="edit" type="button" class="secondary">Modifier mes réponses</button></div>
-</div>
-</div>
-</section>
+<section class="band" id="aides"><div class="wrap content"><h2>Les aides à connaître</h2><div class="cards">
+<article><h3>MaPrimeRénov’</h3><p>Une aide publique pour certains travaux ciblés ou une rénovation d’ampleur, selon le logement et le projet.</p><a href="https://france-renov.gouv.fr/aides/mpr">Voir les critères</a></article>
+<article><h3>Certificats d’économies d’énergie</h3><p>Des primes proposées par les fournisseurs d’énergie pour certains travaux, sous conditions.</p><a href="https://mesaides.france-renov.gouv.fr/aides/cee">Comprendre les CEE</a></article>
+<article><h3>Éco-prêt à taux zéro</h3><p>Un prêt sans intérêts pour financer des travaux éligibles. Vérifiez les conditions auprès d’une banque participante.</p><a href="https://www.service-public.fr/particuliers/vosdroits/F19905">Consulter les conditions</a></article>
+</div></div></section>
+<section class="wrap content" id="travaux"><h2>Quels travaux envisagez-vous&nbsp;?</h2><div class="cards">
+<article><h3>Isolation</h3><p>Combles, murs ou planchers. Repérez les zones de déperdition avant de choisir les travaux.</p></article>
+<article><h3>Chauffage</h3><p>Pour dimensionner une pompe à chaleur ou remplacer un équipement, tenez compte de l’isolation et du chauffage existant.</p></article>
+<article><h3>Rénovation d’ensemble</h3><p>Coordonnez isolation, chauffage et ventilation selon les besoins du logement et les objectifs de performance.</p></article></div></section>
+<section class="band" id="apropos"><div class="wrap content about"><div><h2>À propos d’ÉcoConfort 91</h2><p>ÉcoConfort 91 est un site indépendant d’orientation sur la rénovation énergétique. Le questionnaire vous aide à préparer vos démarches et à trouver les ressources officielles.</p></div>
+<div><h3>Questions fréquentes</h3><details><summary>Le résultat confirme-t-il mon droit à une aide&nbsp;?</summary><p>Il indique des pistes. Les organismes compétents examinent votre dossier selon les règles applicables à votre projet.</p></details><details><summary>Puis-je signer un devis tout de suite&nbsp;?</summary><p>Vérifiez d’abord le calendrier de chaque aide. Certaines démarches doivent être effectuées avant de signer un devis ou de commencer les travaux.</p></details></div>
+</div></section>
 </main>
-<footer><div class="wrap"><span>ÉcoConfort 91</span><span>Essonne</span></div></footer>
+<footer><div class="wrap"><a class="brand" href="#accueil"><span class="mark" aria-hidden="true"></span><span>ÉcoConfort<strong>91</strong></span></a><a href="https://france-renov.gouv.fr/">Service public France Rénov’</a></div></footer>
 <script>
-const field = (id) => document.getElementById(id);
-const form = field('simulation');
-const steps = [...form.querySelectorAll('fieldset')];
-let step = 0;
+const questions = [
+  {id:'occupancy', title:'Quelle est votre situation ?', choices:[['owner','Propriétaire occupant'],['landlord','Propriétaire bailleur'],['tenant','Locataire']]},
+  {id:'housing', title:'Dans quel type de logement ?', choices:[['house','Maison'],['apartment','Appartement']]},
+  {id:'postal', title:'Où se trouve le logement ?', choices:[['idF','Île-de-France'],['metro','Autre région métropolitaine'],['overseas','Outre-mer']]},
+  {id:'residence', title:'Quel est l’usage du logement ?', choices:[['main','Résidence principale'],['second','Résidence secondaire'],['unknown','À confirmer']]},
+  {id:'age', title:'Quel âge a le logement ?', choices:[['new','2 ans ou moins'],['middle','Plus de 2 ans, moins de 15 ans'],['old','15 ans ou plus'],['unknown','Je ne sais pas']]},
+  {id:'household', title:'Combien de personnes composent le foyer concerné ?', choices:[['1','1 personne'],['2','2 personnes'],['3','3 personnes'],['4','4 personnes'],['5+','5 personnes ou plus'],['unknown','À confirmer']]},
+  {id:'work', title:'Quels travaux envisagez-vous ?', choices:[['heat','Chauffage / pompe à chaleur'],['insulation','Isolation'],['air','Ventilation'],['solar','Solaire photovoltaïque'],['whole','Plusieurs types de travaux'],['unknown','Projet à définir']]},
+  {id:'stage', title:'Où en est votre projet ?', choices:[['idea','Je me renseigne'],['quote','J’ai un devis non signé'],['signed','J’ai signé un devis'],['started','Les travaux ont commencé']]}
+];
 
-function showStep(focus = true) {
-  steps.forEach((group, index) => {
-    group.hidden = index !== step;
-    group.disabled = index !== step;
-  });
-  field('step-label').textContent = 'Étape ' + (step + 1) + ' sur ' + steps.length;
-  field('progress').value = step + 1;
-  field('previous').hidden = step === 0;
-  field('next').textContent = step === steps.length - 1 ? 'Voir mes pistes' : 'Continuer';
-  if (focus) steps[step].querySelector('legend').focus();
-}
+const field = (id) => document.getElementById(id);
+const answers = {};
+let step = 0;
 
 function getGuidance({postal, occupancy, residence, age, work, stage}) {
   const guidance = [];
-  const overseas = /^(97|98)/.test(postal);
+  const overseas = postal === 'overseas';
 
   if (work === 'solar') {
     guidance.push('Photovoltaïque : vérifiez la prime à l’autoconsommation et les conditions de vente du surplus. Ces dispositifs sont propres à la production d’électricité solaire.');
@@ -171,47 +151,59 @@ function getGuidance({postal, occupancy, residence, age, work, stage}) {
   return guidance;
 }
 
+
+function showQuestion(focus = true) {
+  const question = questions[step];
+  field('step').textContent = 'Question ' + (step + 1) + ' sur ' + questions.length;
+  field('progress').max = questions.length;
+  field('progress').value = step + 1;
+  field('question').textContent = question.title;
+  field('options').replaceChildren(...question.choices.map(([value, label]) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'choice';
+    button.textContent = label;
+    button.setAttribute('aria-pressed', String(answers[question.id] === value));
+    button.addEventListener('click', () => {
+      if (questions[step] !== question) return;
+      answers[question.id] = value;
+      step += 1;
+      if (step === questions.length) showResult();
+      else showQuestion();
+    });
+    return button;
+  }));
+  field('back').hidden = step === 0;
+  if (focus) field('question').focus();
+}
+
 function showResult() {
-  const profile = Object.fromEntries(['postal', 'occupancy', 'residence', 'age', 'work', 'stage'].map((id) => [id, field(id).value]));
-  const household = field('household').valueAsNumber;
-  const income = field('income').value;
-  const formattedIncome = new Intl.NumberFormat('fr-FR', {style:'currency', currency:'EUR', maximumFractionDigits:0});
-  const housing = field('housing').value;
-  const project = field('work').selectedOptions[0].textContent;
-  field('summary').textContent = [housing, profile.postal, household + (household === 1 ? ' personne' : ' personnes'), project, income === '' ? 'revenu non renseigné' : 'RFR de ' + formattedIncome.format(Number(income))].join(' · ');
-  field('guidance').replaceChildren(...getGuidance(profile).map((message) => {
+  const labels = ['housing','postal','work'].map((id) => {
+    return questions.find((question) => question.id === id).choices.find(([value]) => value === answers[id])[1];
+  });
+  field('summary').textContent = labels.join(' · ');
+  field('guidance').replaceChildren(...getGuidance(answers).map((message) => {
     const item = document.createElement('li');
     item.textContent = message;
     return item;
   }));
-  form.hidden = true;
+  field('questionnaire').hidden = true;
   field('result').hidden = false;
   field('result-title').focus();
 }
 
-form.addEventListener('submit', (event) => {
-  event.preventDefault();
-  if (step === steps.length - 1) {
-    showResult();
-  } else {
-    step += 1;
-    showStep();
-  }
-});
-
-field('previous').addEventListener('click', () => {
+field('back').addEventListener('click', () => {
   step -= 1;
-  showStep();
+  showQuestion();
 });
 field('edit').addEventListener('click', () => {
-  field('result').hidden = true;
-  form.hidden = false;
   step = 0;
-  showStep();
+  field('result').hidden = true;
+  field('questionnaire').hidden = false;
+  showQuestion();
 });
-
-showStep(false);
-form.hidden = false;
+showQuestion(false);
+field('questionnaire').hidden = false;
 </script>
 </body>
 </html>
