@@ -158,7 +158,7 @@ body{background:#f7fbf6}
 #lead-notice{font-size:.9rem;color:var(--muted);margin:1rem 0}
 #lead-status:empty{display:none}
 #lead-status{margin:.8rem 0 0}
-#lead-submit:disabled{opacity:.65;cursor:wait}
+#lead-submit:disabled{opacity:.65;cursor:not-allowed}
 @media(max-width:480px){.lead-fields{grid-template-columns:1fr}}
 </style>
 </head>
@@ -189,7 +189,7 @@ body{background:#f7fbf6}
 <label>Code postal du logement<input name="postcode" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" title="Saisissez un code postal à cinq chiffres" required maxlength="5"></label>
 </div>
 <p id="lead-notice">Vos coordonnées et vos réponses sont utilisées pour traiter votre demande. <a href="#confidentialite">Confidentialité</a></p>
-<button class="button" id="lead-submit" type="submit">Envoyez ma demande d’éligibilité</button>
+<button class="button" id="lead-submit" type="submit" disabled>Envoyez ma demande d’éligibilité</button>
 </form>
 <p id="lead-status" role="status" tabindex="-1"></p>
 <button class="back" id="edit" type="button">Revoir mes réponses</button>
@@ -229,7 +229,7 @@ body{background:#f7fbf6}
 </div></section>
 <section class="wrap content" id="confidentialite" aria-labelledby="privacy-title"><div class="privacy-details">
 <h2 id="privacy-title">Confidentialité</h2>
-<p>Si vous envoyez une demande, ÉcoConfort 91 utilise votre nom, votre adresse e-mail, votre téléphone, le code postal du logement et vos réponses pour examiner votre projet et vous répondre. Ces informations sont transmises par e-mail à ÉcoConfort 91 lors de l’envoi du formulaire.</p>
+<p>Si vous envoyez une demande, ÉcoConfort 91 utilise votre nom, votre adresse e-mail, votre téléphone, le code postal du logement et vos réponses pour examiner votre projet et vous répondre. La transmission aura lieu quand l’envoi du formulaire sera activé.</p>
 <p>Votre navigateur peut mémoriser la fermeture du bandeau jusqu’à la fin de la session dans cet onglet.</p>
 <p>Les photos sont chargées depuis Unsplash, qui reçoit les informations techniques nécessaires à leur affichage, comme votre adresse IP. Les services externes accessibles depuis cette page appliquent leurs propres règles de confidentialité.</p>
 </div></section>
@@ -350,7 +350,7 @@ let requestId = '';
 
 function showContact() {
   requestId = '';
-  leadStatus.textContent = '';
+  leadStatus.textContent = leadSubmit.disabled ? 'L’envoi des demandes n’est pas encore activé.' : '';
   field('questionnaire').hidden = true;
   field('result').hidden = false;
   field('result-title').focus();
