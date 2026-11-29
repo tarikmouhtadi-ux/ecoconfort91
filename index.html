@@ -95,6 +95,16 @@ body{background:#f7fbf6}
 .about .section-photo{margin-top:1.2rem}
 @media(max-width:620px){.section-intro{grid-template-columns:1fr}.card-photo{height:180px}}
 @media(min-width:381px) and (max-width:520px){.choice{flex-wrap:wrap}.choice::after{display:none}.choice-icon{width:29px;height:29px}}
+
+.privacy-banner{position:sticky;bottom:0;z-index:5;border-top:1px solid #bdd1bf;background:#f3faf2;box-shadow:0 -5px 20px #18342a14}
+.privacy-banner .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1rem}
+.privacy-banner h2{font-size:1.12rem;letter-spacing:-.02em;margin:0 0 .35rem}
+.privacy-banner p{color:var(--muted);margin:0}
+.privacy-actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.privacy-actions a,.privacy-actions button{white-space:nowrap;font-weight:750}
+.privacy-details{max-width:50rem}
+.privacy-details p{color:var(--muted)}
+@media(max-width:700px){.privacy-banner .wrap{align-items:flex-start;flex-direction:column;gap:.65rem}.privacy-banner p{font-size:.9rem}.privacy-actions .button{padding:.45rem .85rem}}
 </style>
 </head>
 <body id="accueil">
@@ -126,8 +136,18 @@ body{background:#f7fbf6}
 <section class="band" id="apropos"><div class="wrap content about"><div><h2>À propos d’ÉcoConfort 91</h2><p>ÉcoConfort 91 est un site indépendant d’orientation sur la rénovation énergétique. Le questionnaire vous aide à préparer vos démarches et à trouver les ressources officielles.</p><img class="section-photo" src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&amp;fit=crop&amp;w=960&amp;q=82" alt="" width="960" height="420" loading="lazy" decoding="async"></div>
 <div><h3>Questions fréquentes</h3><details><summary>Le résultat confirme-t-il mon droit à une aide&nbsp;?</summary><p>Il indique des pistes. Les organismes compétents examinent votre dossier selon les règles applicables à votre projet.</p></details><details><summary>Puis-je signer un devis tout de suite&nbsp;?</summary><p>Vérifiez d’abord le calendrier de chaque aide. Certaines démarches doivent être effectuées avant de signer un devis ou de commencer les travaux.</p></details></div>
 </div></section>
+<section class="wrap content" id="confidentialite" aria-labelledby="privacy-title"><div class="privacy-details">
+<h2 id="privacy-title">Confidentialité</h2>
+<p>Vos réponses servent à afficher les pistes d’aides sur cette page. Elles restent en mémoire dans l’onglet et sont effacées au rechargement. Le questionnaire ne demande aucune coordonnée et ne transmet pas vos réponses à des partenaires.</p>
+<p>Votre navigateur peut mémoriser la fermeture du bandeau jusqu’à la fin de la session dans cet onglet.</p>
+<p>Les photos sont chargées depuis Unsplash, qui reçoit les informations techniques nécessaires à leur affichage, comme votre adresse IP. Les services externes accessibles depuis cette page appliquent leurs propres règles de confidentialité.</p>
+</div></section>
 </main>
-<footer><div class="wrap"><a class="brand" href="#accueil"><span class="mark" aria-hidden="true"></span><span>ÉcoConfort<strong>91</strong></span></a><a href="https://france-renov.gouv.fr/">Service public France Rénov’</a></div></footer>
+<footer><div class="wrap"><a class="brand" href="#accueil"><span class="mark" aria-hidden="true"></span><span>ÉcoConfort<strong>91</strong></span></a><a id="privacy-footer" href="#confidentialite">Confidentialité</a><a href="https://france-renov.gouv.fr/">Service public France Rénov’</a></div></footer>
+<aside class="privacy-banner" id="privacy-banner" aria-labelledby="privacy-banner-title" hidden><div class="wrap">
+<div><h2 id="privacy-banner-title">Votre confidentialité</h2><p>Vos réponses restent dans votre navigateur. Le questionnaire n’utilise aucun traceur publicitaire ni outil de mesure d’audience.</p></div>
+<div class="privacy-actions"><a id="privacy-more" href="#confidentialite">En savoir plus</a><button class="button" id="privacy-dismiss" type="button">Fermer</button></div>
+</div></aside>
 <script>
 const questions = [
   {id:'occupancy', title:'Quelle est votre situation ?', choices:[['owner','Propriétaire occupant'],['landlord','Propriétaire bailleur'],['tenant','Locataire']]},
@@ -282,6 +302,25 @@ field('edit').addEventListener('click', () => {
 });
 showQuestion(false);
 field('questionnaire').hidden = false;
+
+const privacyBanner = field('privacy-banner');
+const privacyStorageKey = 'ecoconfort91:privacy-notice-dismissed';
+let privacyDismissed = false;
+try {
+  privacyDismissed = sessionStorage.getItem(privacyStorageKey) === '1';
+} catch {
+  // The notice remains usable when browser storage is disabled.
+}
+privacyBanner.hidden = privacyDismissed;
+field('privacy-dismiss').addEventListener('click', () => {
+  privacyBanner.hidden = true;
+  try {
+    sessionStorage.setItem(privacyStorageKey, '1');
+  } catch {
+    // The notice stays closed on the current page.
+  }
+  field('privacy-footer').focus({preventScroll:true});
+});
 </script>
 </body>
 </html>
