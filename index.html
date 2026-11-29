@@ -151,6 +151,15 @@ body{background:#f7fbf6}
 .quiz-foot{margin-top:1rem;font-size:.88rem}
 @media(max-width:850px){.hero{width:min(680px,calc(100% - 2rem));grid-template-columns:1fr;gap:1rem}.hero-copy{padding-top:0}.hero .intro + .intro{margin-bottom:0}}
 @media(max-width:380px){.options[data-start="true"]{grid-template-columns:repeat(2,minmax(0,1fr))}.options[data-start="true"] .choice{padding:.55rem .3rem;font-size:.92rem}}
+
+.lead-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.lead-fields label{display:grid;gap:.3rem;font-weight:700}
+.lead-fields input{width:100%;min-width:0;border:1px solid #9bb5a1;border-radius:.5rem;background:#fff;padding:.6rem .65rem;color:var(--ink);font:inherit}
+#lead-notice{font-size:.9rem;color:var(--muted);margin:1rem 0}
+#lead-status:empty{display:none}
+#lead-status{margin:.8rem 0 0}
+#lead-submit:disabled{opacity:.65;cursor:wait}
+@media(max-width:480px){.lead-fields{grid-template-columns:1fr}}
 </style>
 </head>
 <body id="accueil">
@@ -162,16 +171,31 @@ body{background:#f7fbf6}
 <div class="hero-copy"><p class="eyebrow">Rénovation énergétique</p><h1>Découvrez les aides pour rénover votre logement</h1>
 <p class="intro"><strong>ÉcoConfort 91</strong> vous aide à repérer les financements à vérifier selon votre logement et les travaux que vous envisagez.</p>
 <p class="intro">Isolation, pompe à chaleur ou rénovation d’ensemble&nbsp;: préparez vos démarches avant de signer un devis.</p>
-<ul class="hero-benefits"><li>Un questionnaire gratuit, sans coordonnées</li><li>Des pistes adaptées à votre projet</li><li>Des liens vers les simulateurs et annuaires officiels</li></ul>
+<ul class="hero-benefits"><li>Un questionnaire gratuit et sans engagement</li><li>Des pistes adaptées à votre projet</li><li>Une demande transmise à ÉcoConfort 91</li></ul>
 <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Pièce de vie lumineuse dans un logement" width="720" height="350"></div>
 <section class="quiz-frame" id="simulateur" aria-labelledby="quiz-title"><div class="quiz">
 <div class="quiz-top"><h2 id="quiz-title">Vérifiez votre éligibilité</h2><p>Choisissez une réponse pour passer à la question suivante.</p></div>
 <div class="quiz-body">
 <div class="question-panel" id="questionnaire" hidden><p class="step" id="step"></p><progress id="progress" aria-label="Progression"></progress><h3 id="question" tabindex="-1"></h3><div id="options" class="options" role="group" aria-labelledby="question"></div><button class="back" id="back" type="button" hidden>Question précédente</button></div>
-<div id="result" hidden><h3 id="result-title" tabindex="-1">Les aides à explorer</h3><p id="summary"></p><ul id="guidance"></ul><div class="result-next"><h4>Votre prochaine démarche</h4><p id="next-step"></p></div><p id="result-resource-note">Pour vérifier les montants, munissez-vous de votre dernier avis d’imposition et de la commune du logement.</p><a class="button" id="result-resource" href="https://france-renov.gouv.fr/aides/simulation">Estimer mes aides sur France Rénov’</a><br><button class="back" id="edit" type="button">Revoir mes réponses</button>
-<div class="request-email" id="request-email" hidden><a class="button" id="request-link" aria-describedby="request-note">Envoyez ma demande d’éligibilité</a><p id="request-note">Ouvre votre messagerie avec le récapitulatif. Vous pourrez le relire et choisir de l’envoyer à ÉcoConfort 91.</p></div></div>
-<noscript><p><a href="https://france-renov.gouv.fr/aides/simulation">Consulter le simulateur officiel France Rénov’</a></p></noscript>
-<div class="quiz-foot"><p>Résultat indicatif. Vos réponses restent dans cette page.</p></div>
+<div id="result" hidden>
+<p class="step">Dernière étape</p>
+<h3 id="result-title" tabindex="-1">Vos coordonnées</h3>
+<p>Indiquez vos coordonnées pour qu’ÉcoConfort 91 puisse répondre à votre demande concernant les aides à la rénovation.</p>
+<form class="lead-form" id="lead-form" action="/api/demandes" method="post" aria-describedby="lead-notice">
+<div class="lead-fields">
+<label>Nom complet<input name="name" autocomplete="name" required maxlength="120"></label>
+<label>Adresse e-mail<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+<label>Téléphone<input name="phone" type="tel" autocomplete="tel" required maxlength="30"></label>
+<label>Code postal du logement<input name="postcode" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" title="Saisissez un code postal à cinq chiffres" required maxlength="5"></label>
+</div>
+<p id="lead-notice">Vos coordonnées et vos réponses sont utilisées pour traiter votre demande. <a href="#confidentialite">Confidentialité</a></p>
+<button class="button" id="lead-submit" type="submit">Envoyez ma demande d’éligibilité</button>
+</form>
+<p id="lead-status" role="status" tabindex="-1"></p>
+<button class="back" id="edit" type="button">Revoir mes réponses</button>
+</div>
+<noscript><p>Activez JavaScript pour répondre au questionnaire.</p></noscript>
+<div class="quiz-foot"><p>Vos réponses sont transmises uniquement si vous envoyez la demande.</p></div>
 </div></div></section>
 </div>
 <section class="band" id="aides"><div class="wrap content"><div class="section-intro"><div><h2>Les aides à connaître</h2><p>Identifiez ce qui relève d’une subvention, d’une prime énergie ou d’un prêt. Vérifiez ensuite les conditions de chaque dispositif et les possibilités de cumul.</p></div><img class="section-photo" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&amp;fit=crop&amp;w=960&amp;q=82" alt="" width="960" height="420" loading="lazy" decoding="async"></div><div class="cards">
@@ -193,29 +217,28 @@ body{background:#f7fbf6}
 <li><strong>Vérifiez les aides et leur calendrier.</strong><p>Préparez votre dernier avis d’imposition et votre devis détaillé. Selon le dispositif, vous devez accepter l’offre de prime ou déposer le dossier avant la signature du devis ou avant le début des travaux.</p></li>
 </ol>
 </section>
-<section class="band" id="apropos"><div class="wrap content about"><div><h2>À propos d’ÉcoConfort 91</h2><p>ÉcoConfort 91 est un site indépendant d’orientation sur la rénovation énergétique. Le questionnaire vous aide à préparer vos démarches et à trouver les ressources officielles.</p><img class="section-photo" src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&amp;fit=crop&amp;w=960&amp;q=82" alt="" width="960" height="420" loading="lazy" decoding="async"></div>
+<section class="band" id="apropos"><div class="wrap content about"><div><h2>À propos d’ÉcoConfort 91</h2><p>ÉcoConfort 91 est un site indépendant d’orientation sur la rénovation énergétique. Le questionnaire vous permet de décrire votre projet et de transmettre votre demande à ÉcoConfort 91.</p><img class="section-photo" src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&amp;fit=crop&amp;w=960&amp;q=82" alt="" width="960" height="420" loading="lazy" decoding="async"></div>
 <div><h3>Questions fréquentes</h3>
 <details><summary>Quels revenus dois-je utiliser pour la simulation officielle&nbsp;?</summary><p>Munissez-vous de votre dernier avis d’imposition et repérez le revenu fiscal de référence. Les barèmes tiennent compte de la composition du foyer et distinguent notamment l’Île-de-France des autres régions métropolitaines.</p></details>
 <details><summary>Puis-je cumuler plusieurs aides&nbsp;?</summary><p>C’est possible selon le dispositif et le projet. Déclarez les aides déjà sollicitées lors de la simulation. Certains cumuls sont plafonnés, et les règles varient notamment entre le parcours par geste et la rénovation d’ampleur.</p></details>
 <details><summary>Quelle démarche si je suis locataire&nbsp;?</summary><p>Pour des travaux qui modifient le logement, parlez du projet à votre bailleur. Certaines primes CEE sont ouvertes aux locataires sous conditions. Pour MaPrimeRénov’ individuelle, la demande relève du propriétaire.</p></details>
 <details><summary>Comment savoir si mon devis est compatible avec les aides&nbsp;?</summary><p>Vérifiez les critères techniques, la qualification RGE pour le type de travaux et le calendrier de dépôt. Si le devis est déjà signé, indiquez la date de signature à un conseiller France Rénov’ pour savoir quelles démarches restent possibles.</p></details>
 <details><summary>Quelle différence entre un DPE et un audit énergétique&nbsp;?</summary><p>Le DPE attribue une classe énergétique au logement. L’audit examine des scénarios de travaux, leur coût estimé et la performance attendue. Il est demandé pour le parcours MaPrimeRénov’ d’ampleur. <a href="https://france-renov.gouv.fr/preparer-projet/dpe-audit">Comprendre le DPE et l’audit</a></p></details>
-<details><summary>Que signifie le résultat du questionnaire&nbsp;?</summary><p>Il vous indique les dispositifs à vérifier et une prochaine démarche selon vos réponses. L’organisme qui instruit votre dossier confirme ensuite l’éligibilité et le montant accordé.</p></details>
+<details><summary>À qui est adressée ma demande&nbsp;?</summary><p>ÉcoConfort 91 reçoit vos réponses et vos coordonnées pour traiter votre demande. L’envoi d’une demande ne constitue pas une décision d’attribution d’une aide.</p></details>
 </div>
 </div></section>
 <section class="wrap content" id="confidentialite" aria-labelledby="privacy-title"><div class="privacy-details">
 <h2 id="privacy-title">Confidentialité</h2>
-<p>Vos réponses servent à afficher les pistes d’aides sur cette page. Elles restent en mémoire dans l’onglet et sont effacées au rechargement. Le questionnaire ne demande aucune coordonnée. Si vous choisissez d’envoyer une demande par e-mail, votre messagerie prépare un brouillon avec vos réponses. ÉcoConfort 91 reçoit le contenu du message et votre adresse d’expéditeur uniquement si vous l’envoyez.</p>
+<p>Si vous envoyez une demande, ÉcoConfort 91 utilise votre nom, votre adresse e-mail, votre téléphone, le code postal du logement et vos réponses pour examiner votre projet et vous répondre. Ces informations sont transmises par e-mail à ÉcoConfort 91 lors de l’envoi du formulaire.</p>
 <p>Votre navigateur peut mémoriser la fermeture du bandeau jusqu’à la fin de la session dans cet onglet.</p>
 <p>Les photos sont chargées depuis Unsplash, qui reçoit les informations techniques nécessaires à leur affichage, comme votre adresse IP. Les services externes accessibles depuis cette page appliquent leurs propres règles de confidentialité.</p>
 </div></section>
 </main>
 <footer><div class="wrap"><a class="brand" href="#accueil"><span class="mark" aria-hidden="true"></span><span>ÉcoConfort<strong>91</strong></span></a><a id="privacy-footer" href="#confidentialite">Confidentialité</a><a href="https://france-renov.gouv.fr/">Service public France Rénov’</a></div></footer>
 <aside class="privacy-banner" id="privacy-banner" aria-labelledby="privacy-banner-title" hidden><div class="wrap">
-<div><h2 id="privacy-banner-title">Votre confidentialité</h2><p>Vos réponses restent dans votre navigateur. Le questionnaire n’utilise aucun traceur publicitaire ni outil de mesure d’audience.</p></div>
+<div><h2 id="privacy-banner-title">Votre confidentialité</h2><p>Vos réponses et vos coordonnées sont transmises à ÉcoConfort 91 uniquement si vous envoyez votre demande. Le questionnaire n’utilise aucun traceur publicitaire.</p></div>
 <div class="privacy-actions"><a id="privacy-more" href="#confidentialite">En savoir plus</a><button class="button" id="privacy-dismiss" type="button">Fermer</button></div>
 </div></aside>
-<script src="./contact-config.js"></script>
 <script>
 const questions = [
   {id:'tenure', title:'Vous êtes ?', choices:[['owner','Propriétaire'],['tenant','Locataire']]},
@@ -232,62 +255,6 @@ const questions = [
 const field = (id) => document.getElementById(id);
 const answers = {};
 let step = 0;
-
-function getGuidance({postal, occupancy, residence, age, work, housing}) {
-  const guidance = [];
-  const overseas = postal === 'overseas';
-
-  if (work === 'solar') {
-    guidance.push('Photovoltaïque — pour une nouvelle demande de raccordement depuis le 5 juin 2026, la prime à l’autoconsommation a été supprimée. Vérifiez les conditions de TVA et de vente du surplus pour votre installation.');
-    return guidance;
-  }
-
-  if (occupancy === 'tenant') {
-    guidance.push('MaPrimeRénov’ individuelle — la demande relève du propriétaire. Vous pouvez discuter du projet avec votre bailleur et vérifier les CEE accessibles aux locataires.');
-  } else if (residence === 'second') {
-    guidance.push('MaPrimeRénov’ individuelle — le logement doit être occupé à titre de résidence principale. Explorez les dispositifs ouverts aux résidences secondaires, comme certaines offres CEE.');
-  } else if (residence === 'main' && age === 'old' && !overseas) {
-    guidance.push(work === 'whole'
-      ? 'MaPrimeRénov’ d’ampleur — vérifiez la classe énergétique de départ. En métropole, le dispositif vise les logements classés E, F ou G et l’audit doit démontrer un gain d’au moins deux classes.'
-      : 'MaPrimeRénov’ par geste — vérifiez si le poste de travaux est couvert et préparez le revenu fiscal de référence du foyer pour connaître le barème applicable.');
-  } else {
-    guidance.push('MaPrimeRénov’ — vérifiez l’usage du logement, son ancienneté et les éventuelles exceptions. Les règles peuvent différer entre la métropole et l’Outre-mer.');
-  }
-
-  if (age === 'new') {
-    guidance.push('Primes CEE — le logement doit avoir plus de deux ans pour ce dispositif.');
-  } else if (age === 'unknown') {
-    guidance.push('Primes CEE — vérifiez d’abord l’ancienneté du logement. Au-delà de deux ans, comparez les offres adaptées à vos travaux.');
-  } else {
-    guidance.push('Primes CEE — comparez les offres pour le même poste de travaux et vérifiez les exigences techniques indiquées par chaque fournisseur.');
-  }
-
-  if (housing === 'apartment' && occupancy !== 'tenant') {
-    guidance.push('Copropriété — si les travaux concernent les parties communes ou un équipement collectif, vérifiez les aides avec le syndic.');
-  }
-  return guidance;
-}
-
-function getNextStep({stage, work, occupancy}) {
-  if (stage === 'signed' || stage === 'started') {
-    return 'Rassemblez le devis, sa date de signature et la date de début des travaux. Faites vérifier les démarches encore possibles par un conseiller France Rénov’.';
-  }
-  if (occupancy === 'tenant') {
-    return 'Présentez votre projet au bailleur pour convenir des travaux, de la personne qui demandera les devis et de celle qui déposera les demandes d’aide.';
-  }
-  if (stage === 'quote') {
-    return 'Gardez votre devis non signé le temps de vérifier la qualification de l’entreprise, les conditions techniques et les démarches à faire avant engagement.';
-  }
-  const projectSteps = {
-    heat:'Demandez un dimensionnement du chauffage selon les besoins du logement et les radiateurs existants. Si vous prévoyez d’isoler, faites intégrer ces travaux au calcul.',
-    insulation:'Repérez les parois à traiter en priorité et faites préciser sur les devis la surface, le matériau et les caractéristiques de l’isolant. Vérifiez aussi la ventilation.',
-    air:'Identifiez la source de l’humidité et faites contrôler les entrées d’air et les bouches d’extraction pour choisir le bon système.',
-    solar:'Comparez la production estimée à vos usages en journée. Vérifiez l’ombrage, le raccordement et les modalités de valorisation du surplus avant de choisir la puissance.',
-    whole:'Munissez-vous de votre DPE si vous en avez un et renseignez-vous sur l’audit énergétique. Comparez le coût et le gain attendu de plusieurs scénarios.',
-    unknown:'Rassemblez votre dernier avis d’imposition, vos factures d’énergie et votre DPE si vous en avez un. Ces documents vous aideront à préciser les travaux à prioriser.'
-  };
-  return projectSteps[work];
-}
 
 const iconPaths = {
   house:'M3 10.5 12 3l9 7.5V21H3z M9 21v-7h6v7',
@@ -367,7 +334,7 @@ function showQuestion(focus = true) {
       if (activeQuestions()[step] !== question) return;
       answers[question.id] = value;
       step += 1;
-      if (step === activeQuestions().length) showResult();
+      if (step === activeQuestions().length) showContact();
       else showQuestion();
     });
     return button;
@@ -376,52 +343,68 @@ function showQuestion(focus = true) {
   if (focus) field('question').focus();
 }
 
-function prepareEmailRequest() {
-  const recipient = window.ecoconfortContact;
-  if (!recipient) return;
+const leadForm = field('lead-form');
+const leadStatus = field('lead-status');
+const leadSubmit = field('lead-submit');
+let requestId = '';
 
-  const lines = activeQuestions().map(({id, title, choices}) => {
-    const answer = choices.find(([value]) => value === answers[id])[1];
-    return title + ' ' + answer;
-  });
-  const subject = 'Demande d’éligibilité – ÉcoConfort 91';
-  const message = [
-    'Bonjour,',
-    '',
-    'Je souhaite obtenir des informations sur les aides pour mon projet de rénovation énergétique.',
-    '',
-    ...lines,
-    '',
-    'Merci.'
-  ].join('\r\n');
-  field('request-link').href = 'mailto:' + recipient + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message);
-  field('request-email').hidden = false;
-}
-
-function showResult() {
-  const profile = {...answers, occupancy: answers.tenure === 'tenant' ? 'tenant' : answers.occupancy};
-  const labels = [answers.tenure === 'tenant' ? 'tenure' : 'occupancy', 'housing', 'postal', 'work'].map((id) => {
-    return questions.find((question) => question.id === id).choices.find(([value]) => value === answers[id])[1];
-  });
-  field('summary').textContent = labels.join(' · ');
-  field('guidance').replaceChildren(...getGuidance(profile).map((message) => {
-    const item = document.createElement('li');
-    item.textContent = message;
-    return item;
-  }));
-  field('next-step').textContent = getNextStep(profile);
-  const solar = answers.work === 'solar';
-  const resource = field('result-resource');
-  resource.href = solar
-    ? 'https://www.economie.gouv.fr/particuliers/faire-des-economies-denergie/installation-de-panneaux-solaires-vous-avez-droit-des-aides'
-    : 'https://france-renov.gouv.fr/aides/simulation';
-  resource.textContent = solar ? 'Vérifier les règles du photovoltaïque' : 'Estimer mes aides sur France Rénov’';
-  field('result-resource-note').hidden = solar;
-  prepareEmailRequest();
+function showContact() {
+  requestId = '';
+  leadStatus.textContent = '';
   field('questionnaire').hidden = true;
   field('result').hidden = false;
   field('result-title').focus();
 }
+
+leadForm.addEventListener('input', () => {
+  requestId = '';
+});
+
+leadForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (leadSubmit.disabled) return;
+
+  const data = Object.fromEntries(new FormData(leadForm));
+  const digits = data.phone.replace(/\D/g, '');
+  if (digits.length < 9 || digits.length > 15) {
+    leadStatus.textContent = 'Vérifiez le numéro de téléphone saisi.';
+    leadForm.elements.phone.focus();
+    return;
+  }
+
+  requestId ||= crypto.randomUUID();
+  const payload = {...data, requestId, answers: Object.fromEntries(activeQuestions().map(({id}) => [id, answers[id]]))};
+  const edit = field('edit');
+  leadSubmit.disabled = true;
+  edit.disabled = true;
+  leadStatus.textContent = 'Envoi en cours…';
+  try {
+    const response = await fetch('/api/demandes', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(payload)
+    });
+    if (response.ok && (await response.json()).ok === true) {
+      leadForm.reset();
+      leadForm.hidden = true;
+      edit.hidden = true;
+      field('result-title').textContent = 'Demande envoyée';
+      leadStatus.textContent = 'Merci. ÉcoConfort 91 a reçu votre demande.';
+    } else if (response.status === 503) {
+      leadStatus.textContent = 'L’envoi est temporairement indisponible. Votre demande n’a pas été envoyée.';
+    } else if (response.status === 400) {
+      leadStatus.textContent = 'Vérifiez vos coordonnées et réessayez.';
+    } else {
+      leadStatus.textContent = 'L’envoi n’a pas pu être confirmé. Vous pouvez réessayer.';
+    }
+  } catch {
+    leadStatus.textContent = 'L’envoi n’a pas pu être confirmé. Vous pouvez réessayer.';
+  } finally {
+    leadSubmit.disabled = false;
+    edit.disabled = false;
+    leadStatus.focus();
+  }
+});
 
 field('back').addEventListener('click', () => {
   step -= 1;
