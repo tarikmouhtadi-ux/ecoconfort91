@@ -119,6 +119,33 @@ body{background:#f7fbf6}
 .result-next h4{margin:0 0 .35rem;font-size:1.04rem}
 .result-next p{margin:0}
 @media(max-width:700px){.preparation{grid-template-columns:1fr}}
+
+.hero{width:min(1380px,calc(100% - 4rem));grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);padding:clamp(2rem,4vw,3.65rem) 0}
+.hero-copy{padding-top:clamp(.5rem,2vw,1.9rem)}
+.hero h1{max-width:12.4em;font-size:clamp(2.7rem,4.15vw,4.35rem);line-height:1.05}
+.hero .intro{max-width:39rem}
+.hero .intro + .intro{margin-top:.8rem}
+.hero-benefits{list-style:none;padding:0;margin:1.35rem 0 0;display:grid;gap:.55rem}
+.hero-benefits li{display:flex;align-items:baseline;gap:.7rem;font-weight:650}
+.hero-benefits li::before{content:"✓";font-weight:800;color:#367454}
+.hero img{height:clamp(150px,16vw,225px);object-position:center 58%;margin-top:1.5rem}
+.quiz-frame{padding:clamp(.9rem,2vw,1.75rem);background:#e4efe3;border:1px solid #dce8dc;border-radius:1.55rem;scroll-margin-top:1.2rem}
+.quiz{border-radius:1rem;box-shadow:none}
+.quiz-top{background:#d1e9cc;text-align:center;padding:clamp(1.55rem,3vw,2.65rem) 1.3rem}
+.quiz-top h2{font-size:clamp(1.65rem,2.7vw,2.4rem);letter-spacing:-.04em}
+.quiz-body{padding:clamp(.8rem,2.5vw,1.85rem)}
+.question-panel{border:1px solid var(--line);border-radius:.9rem;padding:clamp(.85rem,2vw,1.5rem)}
+.question-panel h3{text-align:center;margin:1.25rem 0 1rem;letter-spacing:-.025em}
+.question-panel:first-child .step{font-size:.86rem}
+.question-panel .choice{min-height:91px}
+.options[data-start="true"] .choice{display:grid;justify-items:center;place-content:center;text-align:center;gap:.7rem;min-height:clamp(100px,12vw,135px);background:#fff;box-shadow:0 5px 17px #1c503315}
+.options[data-start="true"] .choice::after{display:none}
+.options[data-start="true"] .choice:hover,.options[data-start="true"] .choice[aria-pressed="true"]{background:#ebf6e7;border-color:#4a8a61}
+.options[data-start="true"] .choice-icon{width:49px;height:49px;border-radius:13px}
+.options[data-start="true"] .choice-icon svg{width:28px;height:28px}
+.quiz-foot{margin-top:1rem;font-size:.88rem}
+@media(max-width:850px){.hero{width:min(680px,calc(100% - 2rem));grid-template-columns:1fr;gap:1.4rem}.hero-copy{padding-top:0}.hero .intro + .intro{margin-bottom:0}}
+@media(max-width:380px){.options[data-start="true"]{grid-template-columns:repeat(2,minmax(0,1fr))}.options[data-start="true"] .choice{padding:.55rem .3rem;font-size:.92rem}}
 </style>
 </head>
 <body id="accueil">
@@ -127,16 +154,19 @@ body{background:#f7fbf6}
 <a class="button" href="#simulateur">Tester mes aides</a></div></header>
 <main>
 <div class="wrap hero">
-<div><p class="eyebrow">Rénovation énergétique</p><h1>Quelles aides pour vos travaux&nbsp;?</h1><p class="intro">Vous préparez une isolation, un changement de chauffage ou une rénovation complète&nbsp;? Repérez les aides à vérifier et la prochaine démarche à faire avant d’engager vos travaux.</p>
-<img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Maison individuelle entourée de verdure" width="720" height="350"></div>
-<section class="quiz" id="simulateur" aria-labelledby="quiz-title">
-<div class="quiz-top"><h2 id="quiz-title">Vérifiez votre situation</h2><p>Répondez à huit questions pour obtenir des pistes adaptées à votre projet.</p></div>
+<div class="hero-copy"><p class="eyebrow">Rénovation énergétique</p><h1>Découvrez les aides pour rénover votre logement</h1>
+<p class="intro"><strong>ÉcoConfort 91</strong> vous aide à repérer les financements à vérifier selon votre logement et les travaux que vous envisagez.</p>
+<p class="intro">Isolation, pompe à chaleur ou rénovation d’ensemble&nbsp;: préparez vos démarches avant de signer un devis.</p>
+<ul class="hero-benefits"><li>Un questionnaire gratuit, sans coordonnées</li><li>Des pistes adaptées à votre projet</li><li>Des liens vers les simulateurs et annuaires officiels</li></ul>
+<img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Pièce de vie lumineuse dans un logement" width="720" height="350"></div>
+<section class="quiz-frame" id="simulateur" aria-labelledby="quiz-title"><div class="quiz">
+<div class="quiz-top"><h2 id="quiz-title">Vérifiez votre éligibilité</h2><p>Choisissez une réponse pour passer à la question suivante.</p></div>
 <div class="quiz-body">
-<div id="questionnaire" hidden><p class="step" id="step"></p><progress id="progress" aria-label="Progression"></progress><h3 id="question" tabindex="-1"></h3><div id="options" class="options" role="group" aria-labelledby="question"></div><button class="back" id="back" type="button" hidden>Question précédente</button></div>
+<div class="question-panel" id="questionnaire" hidden><p class="step" id="step"></p><progress id="progress" aria-label="Progression"></progress><h3 id="question" tabindex="-1"></h3><div id="options" class="options" role="group" aria-labelledby="question"></div><button class="back" id="back" type="button" hidden>Question précédente</button></div>
 <div id="result" hidden><h3 id="result-title" tabindex="-1">Les aides à explorer</h3><p id="summary"></p><ul id="guidance"></ul><div class="result-next"><h4>Votre prochaine démarche</h4><p id="next-step"></p></div><p id="result-resource-note">Pour vérifier les montants, munissez-vous de votre dernier avis d’imposition et de la commune du logement.</p><a class="button" id="result-resource" href="https://france-renov.gouv.fr/aides/simulation">Estimer mes aides sur France Rénov’</a><br><button class="back" id="edit" type="button">Revoir mes réponses</button></div>
 <noscript><p><a href="https://france-renov.gouv.fr/aides/simulation">Consulter le simulateur officiel France Rénov’</a></p></noscript>
-<div class="quiz-foot"><p>Test indicatif et gratuit. Vos réponses restent dans cette page. Aucune coordonnée demandée.</p></div>
-</div></section>
+<div class="quiz-foot"><p>Résultat indicatif. Vos réponses restent dans cette page.</p></div>
+</div></div></section>
 </div>
 <section class="band" id="aides"><div class="wrap content"><div class="section-intro"><div><h2>Les aides à connaître</h2><p>Identifiez ce qui relève d’une subvention, d’une prime énergie ou d’un prêt. Vérifiez ensuite les conditions de chaque dispositif et les possibilités de cumul.</p></div><img class="section-photo" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&amp;fit=crop&amp;w=960&amp;q=82" alt="" width="960" height="420" loading="lazy" decoding="async"></div><div class="cards">
 <article><p class="aid-kind">Aide publique</p><h3>MaPrimeRénov’</h3><p>Le parcours par geste concerne certains travaux ciblés. Le parcours d’ampleur concerne un ensemble de travaux dont l’audit doit démontrer un gain d’au moins deux classes énergétiques. Le choix du parcours dépend notamment du projet, du logement et des ressources.</p><div class="aid-links"><a href="https://france-renov.gouv.fr/aides/mpr">Par geste</a><a href="https://france-renov.gouv.fr/aides/maprimerenov-renovation-ampleur">Rénovation d’ampleur</a></div></article>
@@ -181,7 +211,8 @@ body{background:#f7fbf6}
 </div></aside>
 <script>
 const questions = [
-  {id:'occupancy', title:'Quelle est votre situation ?', choices:[['owner','Propriétaire occupant'],['landlord','Propriétaire bailleur'],['tenant','Locataire']]},
+  {id:'tenure', title:'Vous êtes ?', choices:[['owner','Propriétaire'],['tenant','Locataire']]},
+  {id:'occupancy', title:'Quel est votre statut de propriétaire ?', ownerOnly:true, choices:[['owner','Propriétaire occupant'],['landlord','Propriétaire bailleur']]},
   {id:'housing', title:'Dans quel type de logement ?', choices:[['house','Maison'],['apartment','Appartement']]},
   {id:'postal', title:'Où se trouve le logement ?', choices:[['idF','Île-de-France'],['metro','Autre région métropolitaine'],['overseas','Outre-mer']]},
   {id:'residence', title:'Quel est l’usage du logement ?', choices:[['main','Résidence principale'],['second','Résidence secondaire'],['unknown','À confirmer']]},
@@ -275,7 +306,8 @@ const iconPaths = {
 };
 
 const questionIcons = {
-  occupancy:['house','landlord','key'],
+  tenure:['house','key'],
+  occupancy:['house','landlord'],
   housing:['house','building'],
   postal:['pin','map','globe'],
   residence:['house','sun','help'],
@@ -304,12 +336,18 @@ function makeIcon(name) {
   return badge;
 }
 
+function activeQuestions() {
+  return questions.filter((question) => !question.ownerOnly || answers.tenure === 'owner');
+}
+
 function showQuestion(focus = true) {
-  const question = questions[step];
-  field('step').textContent = 'Question ' + (step + 1) + ' sur ' + questions.length;
-  field('progress').max = questions.length;
+  const active = activeQuestions();
+  const question = active[step];
+  field('step').textContent = step === 0 ? 'Question 1' : 'Question ' + (step + 1) + ' sur ' + active.length;
+  field('progress').max = active.length;
   field('progress').value = step + 1;
   field('question').textContent = question.title;
+  field('options').dataset.start = String(step === 0);
   field('options').replaceChildren(...question.choices.map(([value, label], index) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -319,10 +357,10 @@ function showQuestion(focus = true) {
     button.append(makeIcon(questionIcons[question.id][index]), text);
     button.setAttribute('aria-pressed', String(answers[question.id] === value));
     button.addEventListener('click', () => {
-      if (questions[step] !== question) return;
+      if (activeQuestions()[step] !== question) return;
       answers[question.id] = value;
       step += 1;
-      if (step === questions.length) showResult();
+      if (step === activeQuestions().length) showResult();
       else showQuestion();
     });
     return button;
@@ -332,16 +370,17 @@ function showQuestion(focus = true) {
 }
 
 function showResult() {
-  const labels = ['occupancy', 'housing', 'postal', 'work'].map((id) => {
+  const profile = {...answers, occupancy: answers.tenure === 'tenant' ? 'tenant' : answers.occupancy};
+  const labels = [answers.tenure === 'tenant' ? 'tenure' : 'occupancy', 'housing', 'postal', 'work'].map((id) => {
     return questions.find((question) => question.id === id).choices.find(([value]) => value === answers[id])[1];
   });
   field('summary').textContent = labels.join(' · ');
-  field('guidance').replaceChildren(...getGuidance(answers).map((message) => {
+  field('guidance').replaceChildren(...getGuidance(profile).map((message) => {
     const item = document.createElement('li');
     item.textContent = message;
     return item;
   }));
-  field('next-step').textContent = getNextStep(answers);
+  field('next-step').textContent = getNextStep(profile);
   const solar = answers.work === 'solar';
   const resource = field('result-resource');
   resource.href = solar
