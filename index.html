@@ -142,8 +142,12 @@ body{background:#f7fbf6}
 .options[data-start="true"] .choice{display:grid;justify-items:center;place-content:center;text-align:center;gap:.7rem;min-height:clamp(100px,12vw,135px);background:#fff;box-shadow:0 5px 17px #1c503315}
 .options[data-start="true"] .choice::after{display:none}
 .options[data-start="true"] .choice:hover,.options[data-start="true"] .choice[aria-pressed="true"]{background:#ebf6e7;border-color:#4a8a61}
-.options[data-start="true"] .choice-icon{width:49px;height:49px;border-radius:13px}
-.options[data-start="true"] .choice-icon svg{width:28px;height:28px}
+.question-panel .choice-icon{width:49px;height:49px;border-radius:13px}
+.question-panel .choice-icon svg{width:28px;height:28px}
+.question-panel .choice{display:grid;justify-items:center;place-content:center;text-align:center;gap:.55rem;padding:.6rem;min-height:105px}
+.question-panel .choice::after{display:none}
+.request-email{border-top:1px solid var(--line);margin-top:1rem;padding-top:1rem}
+.request-email p{font-size:.92rem;color:var(--muted);margin:.55rem 0 0}
 .quiz-foot{margin-top:1rem;font-size:.88rem}
 @media(max-width:850px){.hero{width:min(680px,calc(100% - 2rem));grid-template-columns:1fr;gap:1rem}.hero-copy{padding-top:0}.hero .intro + .intro{margin-bottom:0}}
 @media(max-width:380px){.options[data-start="true"]{grid-template-columns:repeat(2,minmax(0,1fr))}.options[data-start="true"] .choice{padding:.55rem .3rem;font-size:.92rem}}
@@ -164,7 +168,8 @@ body{background:#f7fbf6}
 <div class="quiz-top"><h2 id="quiz-title">Vérifiez votre éligibilité</h2><p>Choisissez une réponse pour passer à la question suivante.</p></div>
 <div class="quiz-body">
 <div class="question-panel" id="questionnaire" hidden><p class="step" id="step"></p><progress id="progress" aria-label="Progression"></progress><h3 id="question" tabindex="-1"></h3><div id="options" class="options" role="group" aria-labelledby="question"></div><button class="back" id="back" type="button" hidden>Question précédente</button></div>
-<div id="result" hidden><h3 id="result-title" tabindex="-1">Les aides à explorer</h3><p id="summary"></p><ul id="guidance"></ul><div class="result-next"><h4>Votre prochaine démarche</h4><p id="next-step"></p></div><p id="result-resource-note">Pour vérifier les montants, munissez-vous de votre dernier avis d’imposition et de la commune du logement.</p><a class="button" id="result-resource" href="https://france-renov.gouv.fr/aides/simulation">Estimer mes aides sur France Rénov’</a><br><button class="back" id="edit" type="button">Revoir mes réponses</button></div>
+<div id="result" hidden><h3 id="result-title" tabindex="-1">Les aides à explorer</h3><p id="summary"></p><ul id="guidance"></ul><div class="result-next"><h4>Votre prochaine démarche</h4><p id="next-step"></p></div><p id="result-resource-note">Pour vérifier les montants, munissez-vous de votre dernier avis d’imposition et de la commune du logement.</p><a class="button" id="result-resource" href="https://france-renov.gouv.fr/aides/simulation">Estimer mes aides sur France Rénov’</a><br><button class="back" id="edit" type="button">Revoir mes réponses</button>
+<div class="request-email" id="request-email" hidden><a class="button" id="request-link" aria-describedby="request-note">Envoyez ma demande d’éligibilité</a><p id="request-note">Ouvre votre messagerie avec le récapitulatif. Vous pourrez le relire et choisir de l’envoyer à ÉcoConfort 91.</p></div></div>
 <noscript><p><a href="https://france-renov.gouv.fr/aides/simulation">Consulter le simulateur officiel France Rénov’</a></p></noscript>
 <div class="quiz-foot"><p>Résultat indicatif. Vos réponses restent dans cette page.</p></div>
 </div></div></section>
@@ -200,7 +205,7 @@ body{background:#f7fbf6}
 </div></section>
 <section class="wrap content" id="confidentialite" aria-labelledby="privacy-title"><div class="privacy-details">
 <h2 id="privacy-title">Confidentialité</h2>
-<p>Vos réponses servent à afficher les pistes d’aides sur cette page. Elles restent en mémoire dans l’onglet et sont effacées au rechargement. Le questionnaire ne demande aucune coordonnée et ne transmet pas vos réponses à des partenaires.</p>
+<p>Vos réponses servent à afficher les pistes d’aides sur cette page. Elles restent en mémoire dans l’onglet et sont effacées au rechargement. Le questionnaire ne demande aucune coordonnée. Si vous choisissez d’envoyer une demande par e-mail, votre messagerie prépare un brouillon avec vos réponses. ÉcoConfort 91 reçoit le contenu du message et votre adresse d’expéditeur uniquement si vous l’envoyez.</p>
 <p>Votre navigateur peut mémoriser la fermeture du bandeau jusqu’à la fin de la session dans cet onglet.</p>
 <p>Les photos sont chargées depuis Unsplash, qui reçoit les informations techniques nécessaires à leur affichage, comme votre adresse IP. Les services externes accessibles depuis cette page appliquent leurs propres règles de confidentialité.</p>
 </div></section>
@@ -210,6 +215,7 @@ body{background:#f7fbf6}
 <div><h2 id="privacy-banner-title">Votre confidentialité</h2><p>Vos réponses restent dans votre navigateur. Le questionnaire n’utilise aucun traceur publicitaire ni outil de mesure d’audience.</p></div>
 <div class="privacy-actions"><a id="privacy-more" href="#confidentialite">En savoir plus</a><button class="button" id="privacy-dismiss" type="button">Fermer</button></div>
 </div></aside>
+<script src="./contact-config.js"></script>
 <script>
 const questions = [
   {id:'tenure', title:'Vous êtes ?', choices:[['owner','Propriétaire'],['tenant','Locataire']]},
@@ -370,6 +376,28 @@ function showQuestion(focus = true) {
   if (focus) field('question').focus();
 }
 
+function prepareEmailRequest() {
+  const recipient = window.ecoconfortContact;
+  if (!recipient) return;
+
+  const lines = activeQuestions().map(({id, title, choices}) => {
+    const answer = choices.find(([value]) => value === answers[id])[1];
+    return title + ' ' + answer;
+  });
+  const subject = 'Demande d’éligibilité – ÉcoConfort 91';
+  const message = [
+    'Bonjour,',
+    '',
+    'Je souhaite obtenir des informations sur les aides pour mon projet de rénovation énergétique.',
+    '',
+    ...lines,
+    '',
+    'Merci.'
+  ].join('\r\n');
+  field('request-link').href = 'mailto:' + recipient + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message);
+  field('request-email').hidden = false;
+}
+
 function showResult() {
   const profile = {...answers, occupancy: answers.tenure === 'tenant' ? 'tenant' : answers.occupancy};
   const labels = [answers.tenure === 'tenant' ? 'tenure' : 'occupancy', 'housing', 'postal', 'work'].map((id) => {
@@ -389,6 +417,7 @@ function showResult() {
     : 'https://france-renov.gouv.fr/aides/simulation';
   resource.textContent = solar ? 'Vérifier les règles du photovoltaïque' : 'Estimer mes aides sur France Rénov’';
   field('result-resource-note').hidden = solar;
+  prepareEmailRequest();
   field('questionnaire').hidden = true;
   field('result').hidden = false;
   field('result-title').focus();
